@@ -1180,6 +1180,14 @@ function registrarLogPlanilha(padawan, processo, acao, pecas) {
 // =====================================================================
 // MOTOR DE GERAÇÃO DE DOCUMENTOS (.DOCX)
 // =====================================================================
+function obterDataAtualFormatada() {
+    return new Date().toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+}
+
 async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
     let arquivosSelecionados = [];
     let dadosPrincipal = {};
@@ -1187,6 +1195,7 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
     let nomeBase = "Cliente";
     let processoPlanilha = "Não informado";
     let acaoPlanilha = "";
+    const dataAtualBr = obterDataAtualFormatada();
 
     const DocxConstructor = window.docxtemplater || window.Docxtemplater;
     if (typeof PizZip === 'undefined' || typeof DocxConstructor === 'undefined') {
@@ -1373,7 +1382,6 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
         arquivosSelecionados = [{ id: 'Oficio_Localizar', caminho: 'modelos/oficio_localizar.docx', dados: dadosPrincipal }];
 
     } else if (tipo === 'inicial') {
-        const dataAtualBr = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
         dadosPrincipal = {
             titulo_acao: fields.titulo_acao,
             eh_divorcio: Boolean(fields.eh_divorcio),
@@ -1393,6 +1401,10 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
             rg_requerido: fields.rg_requerido || "desconhecido",
             cpf_requerido: fields.cpf_requerido || "desconhecido",
             endereco_requerido: fields.endereco_requerido || "",
+            data_casamento: fields.data_casamento || "",
+            regime_bens: fields.regime_bens || "",
+            registro_casamento: fields.registro_casamento || "",
+            nome_solteira: fields.nome_solteira || "",
             nome_filho: fields.nome_filho || "",
             nascimento_filho: fields.nascimento_filho || "",
             idade_filho: "menor impúbere",
@@ -1408,6 +1420,7 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
             texto_nome_solteira: fields.texto_nome_solteira || "",
             bens_partilhar: fields.bens_partilhar || "",
             valor_causa: fields.valor_causa || "12x a pensão mensal - art. 292, III do CPC",
+            data_atual: dataAtualBr,
             data_hoje: dataAtualBr,
             nome_bad_boy: padawan
         };
@@ -1480,7 +1493,11 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
             const conteudoBinario = await resposta.arrayBuffer();
             const zip = new PizZip(conteudoBinario);
             const doc = new DocxConstructor(zip, { paragraphLoop: true, linebreaks: true });
-            doc.render(arquivo.dados);
+            doc.render({
+                ...arquivo.dados,
+                data_atual: dataAtualBr,
+                data_hoje: dataAtualBr
+            });
             const blobDocumento = doc.getZip().generate({
                 type: "blob",
                 mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -1623,6 +1640,8 @@ async function gerarDocumentos() {
             vara: getVal('ini_vara'), nome_requerido: getVal('ini_nome_requerido'),
             profissao_requerido: getVal('ini_profissao_requerido'), rg_requerido: getVal('ini_rg_requerido'),
             cpf_requerido: getVal('ini_cpf_requerido'), endereco_requerido: getVal('ini_endereco_requerido'),
+            data_casamento: dataCasamento, regime_bens: getVal('ini_regime_bens'),
+            registro_casamento: getVal('ini_registro_casamento'), nome_solteira: nomeSolteira,
             nome_filho: getVal('ini_nome_filho'), nascimento_filho: getVal('ini_nascimento_filho'),
             rg_filho: getVal('ini_rg_filho'), cpf_filho: getVal('ini_cpf_filho'),
             narrativa_fatos: narrativaManual,
