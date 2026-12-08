@@ -3,31 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Jedi Order • Forja de Documentos (EAJ/UNAERP)</title>
+    <title>Banca Juris Patronum • Grimório de Petições (EAJ/UNAERP)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* ===================================================================== */
+        /* TEMA PADRÃO: HOGWARTS • BANCA JURIS PATRONUM (EAJ/UNAERP)             */
+        /* ===================================================================== */
         :root {
-            --bg-space: #050b18;
-            --panel-bg: #0b132b;
-            --panel-inner: #111c3a;
-            --jedi-gold: #d4af37;
-            --jedi-gold-bright: #facc15;
-            --jedi-cyan: #38bdf8;
-            --jedi-cyan-glow: rgba(56, 189, 248, 0.35);
-            --border-subtle: #1e293b;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --sith-red: #ef4444;
-            --sith-red-glow: rgba(239, 68, 68, 0.45);
+            --bg-top: #182038;
+            --bg-bottom: #080b14;
+            --panel-bg: #111626;
+            --panel-inner: #182036;
+            --input-bg: #0a0e1a;
+            --accent-gold: #d4af37;
+            --accent-gold-bright: #f3d27a;
+            --accent-secondary: #93c5fd;
+            --accent-glow: rgba(212, 175, 55, 0.28);
+            --accent-secondary-glow: rgba(147, 197, 253, 0.28);
+            --border-subtle: #28334e;
+            --text-main: #ede6d6;
+            --text-muted: #a8b2c7;
+            --header-grad-start: #1c2541;
+            --header-grad-end: #0e1424;
+            --btn-grad-start: #d4af37;
+            --btn-grad-end: #a8821d;
+            --btn-text: #0b0e17;
+            --badge-bg: rgba(212, 175, 55, 0.14);
+            --badge-border: rgba(212, 175, 55, 0.45);
+            --badge-text: #f3d27a;
+            --dark-arts-red: #dc2626;
+            --dark-arts-glow: rgba(220, 38, 38, 0.45);
         }
 
-        body.sith-theme {
-            --jedi-gold: #ef4444;
-            --jedi-gold-bright: #f87171;
-            --jedi-cyan: #ef4444;
-            --jedi-cyan-glow: rgba(239, 68, 68, 0.45);
+        /* ===================================================================== */
+        /* TEMA CASA SONSERINA • ALUNO 18 (JOÃO MIGUEL)                          */
+        /* ===================================================================== */
+        body.casa-sonserina {
+            --bg-top: #0f3628;
+            --bg-bottom: #040f0b;
+            --panel-bg: #091a14;
+            --panel-inner: #0f2920;
+            --input-bg: #06130e;
+            --accent-gold: #94a3b8;
+            --accent-gold-bright: #e2e8f0;
+            --accent-secondary: #34d399;
+            --accent-glow: rgba(16, 185, 129, 0.32);
+            --accent-secondary-glow: rgba(52, 211, 153, 0.36);
+            --border-subtle: #1b4332;
+            --text-main: #e6f4ee;
+            --text-muted: #98b8ab;
+            --header-grad-start: #123c2c;
+            --header-grad-end: #071913;
+            --btn-grad-start: #10b981;
+            --btn-grad-end: #047857;
+            --btn-text: #f8fafc;
+            --badge-bg: rgba(16, 185, 129, 0.16);
+            --badge-border: rgba(148, 163, 184, 0.5);
+            --badge-text: #6ee7b7;
+        }
+
+        /* ===================================================================== */
+        /* TEMA CASA GRIFINÓRIA • ALUNO 08 (FILIPE)                              */
+        /* ===================================================================== */
+        body.casa-grifinoria {
+            --bg-top: #450d16;
+            --bg-bottom: #120407;
+            --panel-bg: #1e090e;
+            --panel-inner: #2c0f16;
+            --input-bg: #130508;
+            --accent-gold: #eab308;
+            --accent-gold-bright: #fde047;
+            --accent-secondary: #f87171;
+            --accent-glow: rgba(234, 179, 8, 0.34);
+            --accent-secondary-glow: rgba(220, 38, 38, 0.38);
+            --border-subtle: #591c25;
+            --text-main: #f7ece8;
+            --text-muted: #d1a9a9;
+            --header-grad-start: #4c0f19;
+            --header-grad-end: #20070c;
+            --btn-grad-start: #d97706;
+            --btn-grad-end: #991b1b;
+            --btn-text: #fffbeb;
+            --badge-bg: rgba(234, 179, 8, 0.16);
+            --badge-border: rgba(250, 204, 21, 0.55);
+            --badge-text: #fde047;
+        }
+
+        /* ===================================================================== */
+        /* TEMA CASA CORVINAL • MARCO AURÉLIO                                    */
+        /* ===================================================================== */
+        body.casa-corvinal {
+            --bg-top: #0f2954;
+            --bg-bottom: #040a18;
+            --panel-bg: #0a152b;
+            --panel-inner: #102140;
+            --input-bg: #060d1c;
+            --accent-gold: #cd9b56;
+            --accent-gold-bright: #f2cc8f;
+            --accent-secondary: #60a5fa;
+            --accent-glow: rgba(96, 165, 250, 0.34);
+            --accent-secondary-glow: rgba(205, 155, 86, 0.34);
+            --border-subtle: #1e3a66;
+            --text-main: #e8f0fe;
+            --text-muted: #9eb6d9;
+            --header-grad-start: #143263;
+            --header-grad-end: #09152c;
+            --btn-grad-start: #2563eb;
+            --btn-grad-end: #1d4ed8;
+            --btn-text: #f8fafc;
+            --badge-bg: rgba(59, 130, 246, 0.18);
+            --badge-border: rgba(205, 155, 86, 0.55);
+            --badge-text: #93c5fd;
+        }
+
+        /* ===================================================================== */
+        /* TEMA CASA LUFA-LUFA • JENNYFER AMARO                                  */
+        /* ===================================================================== */
+        body.casa-lufa-lufa {
+            --bg-top: #3d2e0b;
+            --bg-bottom: #110d05;
+            --panel-bg: #1b160b;
+            --panel-inner: #282010;
+            --input-bg: #120e07;
+            --accent-gold: #eab308;
+            --accent-gold-bright: #fef08a;
+            --accent-secondary: #fbbf24;
+            --accent-glow: rgba(234, 179, 8, 0.36);
+            --accent-secondary-glow: rgba(251, 191, 36, 0.34);
+            --border-subtle: #4d3d18;
+            --text-main: #f7f1df;
+            --text-muted: #c9ba92;
+            --header-grad-start: #3f300d;
+            --header-grad-end: #191408;
+            --btn-grad-start: #eab308;
+            --btn-grad-end: #a16207;
+            --btn-text: #141005;
+            --badge-bg: rgba(234, 179, 8, 0.18);
+            --badge-border: rgba(250, 204, 21, 0.58);
+            --badge-text: #fef08a;
+        }
+
+        /* ===================================================================== */
+        /* ALERTA ARTES DAS TREVAS / TROUXA NÃO AUTORIZADO                       */
+        /* ===================================================================== */
+        body.trouxa-alerta {
+            --accent-gold: #ef4444;
+            --accent-gold-bright: #fca5a5;
+            --accent-secondary: #ef4444;
+            --accent-glow: rgba(239, 68, 68, 0.45);
+            --accent-secondary-glow: rgba(239, 68, 68, 0.45);
+        }
+
+        /* ===================================================================== */
+        /* FEITIÇO LUMOS (MODO LEITURA CLARA / PERGAMINHO ILUMINADO)             */
+        /* ===================================================================== */
+        body.lumos-ativo {
+            filter: brightness(1.13) contrast(1.02);
+        }
+
+        body.lumos-ativo .container {
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72), 0 0 42px rgba(253, 224, 71, 0.38);
         }
 
         * {
@@ -37,20 +174,36 @@
         body {
             margin: 0;
             padding: 0;
-            background: radial-gradient(circle at top, #0f1c3f 0%, var(--bg-space) 70%);
+            background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-bottom) 72%);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
-            transition: all 0.4s ease;
+            transition: background 0.5s ease, color 0.4s ease, filter 0.35s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 240, 200, 0.35), transparent),
+                radial-gradient(1px 1px at 82% 16%, rgba(255, 240, 200, 0.28), transparent),
+                radial-gradient(1.5px 1.5px at 42% 68%, rgba(255, 240, 200, 0.22), transparent),
+                radial-gradient(1px 1px at 74% 78%, rgba(255, 240, 200, 0.25), transparent),
+                radial-gradient(1.5px 1.5px at 26% 88%, rgba(255, 240, 200, 0.2), transparent);
+            z-index: 0;
         }
 
         /* ===================================================================== */
-        /* PORTAL DE ENTRADA JEDI                                                */
+        /* PORTAL DE ENTRADA HOGWARTS (PRIMEIRO GIF -> VALIDAÇÃO -> TRANSIÇÃO)   */
         /* ===================================================================== */
         .portal-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, #0d1936 0%, #030711 100%);
+            background: radial-gradient(circle at center, #18203a 0%, #05070e 100%);
             display: flex;
             justify-content: center;
             padding: 20px;
@@ -67,20 +220,38 @@
 
         .portal-card {
             background: var(--panel-bg);
-            border: 2px solid var(--jedi-gold);
-            border-radius: 16px;
-            max-width: 480px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 18px;
+            max-width: 490px;
             width: 100%;
             margin: auto;
-            padding: 28px 24px;
+            padding: 26px 24px 24px 24px;
             text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 25px var(--jedi-cyan-glow);
+            box-shadow: 0 22px 65px rgba(0, 0, 0, 0.88), 0 0 30px var(--accent-glow);
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
         }
 
-        .portal-card.portal-sith-alerta {
-            border-color: var(--sith-red);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 35px var(--sith-red-glow);
+        .portal-card.portal-trevas-alerta {
+            border-color: var(--dark-arts-red);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 38px var(--dark-arts-glow);
+        }
+
+        .portal-mini-emblema {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.74em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-gold-bright);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 5px 13px;
+            border-radius: 999px;
+            margin-bottom: 14px;
         }
 
         .portal-gif-box {
@@ -89,43 +260,44 @@
             margin: 0 auto 18px auto;
             border-radius: 12px;
             overflow: hidden;
-            border: 1.5px solid var(--border-subtle);
-            background: #040914;
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            background: #060913;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
         }
 
         .portal-gif-box img {
             width: auto;
             height: auto;
             max-width: 100%;
-            max-height: min(300px, 38vh);
+            max-height: min(290px, 36vh);
             object-fit: contain;
             display: block;
         }
 
         .portal-titulo {
             font-family: 'Cinzel', serif;
-            color: var(--jedi-gold-bright);
-            font-size: 1.25em;
+            color: var(--accent-gold-bright);
+            font-size: 1.28em;
             margin: 0 0 10px 0;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
 
         .portal-subtitulo {
             color: var(--text-muted);
             font-size: 0.92em;
-            line-height: 1.5;
+            line-height: 1.55;
             margin: 0 0 18px 0;
         }
 
         .portal-input {
             width: 100%;
             padding: 13px 15px;
-            border-radius: 8px;
+            border-radius: 9px;
             border: 1.5px solid var(--border-subtle);
-            background: #050b18;
+            background: var(--input-bg);
             color: #ffffff;
             font-size: 0.96em;
             font-family: 'Inter', sans-serif;
@@ -135,66 +307,66 @@
         }
 
         .portal-input:focus {
-            border-color: var(--jedi-cyan);
-            box-shadow: 0 0 12px var(--jedi-cyan-glow);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 14px var(--accent-glow);
         }
 
         #btn_entrar_portal {
             width: 100%;
             padding: 13px;
             border: none;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #d4af37, #b48811);
-            color: #050b18;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #d4af37, #a67c19);
+            color: #0b0e17;
             font-family: 'Cinzel', serif;
             font-weight: 800;
-            font-size: 1em;
-            letter-spacing: 0.8px;
+            font-size: 0.98em;
+            letter-spacing: 0.9px;
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         #btn_entrar_portal:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.45);
         }
 
-        #btn_entrar_portal.sith-mode {
-            background: linear-gradient(135deg, #dc2626, #991b1b);
+        #btn_entrar_portal.trevas-mode {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
             color: #ffffff;
         }
 
         .portal-feedback {
             margin-top: 14px;
             font-size: 0.88em;
-            line-height: 1.45;
-            border-radius: 8px;
+            line-height: 1.48;
+            border-radius: 9px;
             display: none;
         }
 
-        .portal-feedback.erro-padawan {
+        .portal-feedback.erro-bruxo {
             display: block;
             padding: 10px 12px;
-            background: rgba(250, 204, 21, 0.12);
-            border: 1px solid var(--jedi-gold);
-            color: var(--jedi-gold-bright);
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold-bright);
         }
 
-        .portal-feedback.erro-sith {
+        .portal-feedback.erro-trouxa {
             display: block;
             padding: 10px 12px;
-            background: rgba(239, 68, 68, 0.16);
-            border: 1px solid var(--sith-red);
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid var(--dark-arts-red);
             color: #fca5a5;
         }
 
         /* ===================================================================== */
-        /* TRANSIÇÃO NO HIPERESPAÇO                                              */
+        /* TRANSIÇÃO MÁGICA DE APARATAÇÃO / ENTRADA NA CASA                      */
         /* ===================================================================== */
-        .hiperespaco-stage {
+        .aparatar-stage {
             position: fixed;
             inset: 0;
-            background: #000000;
+            background: #04060c;
             display: none;
             flex-direction: column;
             align-items: center;
@@ -202,38 +374,70 @@
             z-index: 9999;
         }
 
-        .hiperespaco-stage.ativo {
+        .aparatar-stage.ativo {
             display: flex;
         }
 
-        .hiperespaco-stage img {
+        .aparatar-stage img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.85;
+            opacity: 0.92;
         }
 
-        .hiperespaco-legenda {
+        .aparatar-legenda {
             position: absolute;
-            bottom: 45px;
-            background: rgba(5, 11, 24, 0.85);
-            border: 1.5px solid var(--jedi-cyan);
-            color: var(--jedi-gold-bright);
-            padding: 12px 24px;
+            bottom: 42px;
+            max-width: 90%;
+            background: rgba(8, 11, 20, 0.88);
+            border: 1.5px solid var(--accent-gold);
+            color: var(--accent-gold-bright);
+            padding: 13px 26px;
             border-radius: 999px;
             font-family: 'Cinzel', serif;
             font-weight: 700;
             letter-spacing: 1px;
-            box-shadow: 0 0 25px var(--jedi-cyan-glow);
+            box-shadow: 0 0 28px var(--accent-glow);
             text-align: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .aparatar-stage.tema-sonserina .aparatar-legenda {
+            background: rgba(6, 20, 15, 0.9);
+            border-color: #34d399;
+            color: #a7f3d0;
+            box-shadow: 0 0 32px rgba(16, 185, 129, 0.55);
+        }
+
+        .aparatar-stage.tema-grifinoria .aparatar-legenda {
+            background: rgba(34, 8, 13, 0.9);
+            border-color: #facc15;
+            color: #fef08a;
+            box-shadow: 0 0 32px rgba(234, 179, 8, 0.55);
+        }
+
+        .aparatar-stage.tema-corvinal .aparatar-legenda {
+            background: rgba(8, 20, 44, 0.9);
+            border-color: #60a5fa;
+            color: #dbeafe;
+            box-shadow: 0 0 32px rgba(96, 165, 250, 0.55);
+        }
+
+        .aparatar-stage.tema-lufa-lufa .aparatar-legenda {
+            background: rgba(26, 20, 8, 0.92);
+            border-color: #facc15;
+            color: #fef08a;
+            box-shadow: 0 0 32px rgba(234, 179, 8, 0.55);
         }
 
         /* ===================================================================== */
-        /* CONTEÚDO PRINCIPAL DA FORJA                                           */
+        /* CONTEÚDO PRINCIPAL DO GRIMÓRIO                                        */
         /* ===================================================================== */
         #site_principal_wrapper {
             display: none;
-            padding: 25px 15px 60px 15px;
+            padding: 24px 15px 60px 15px;
+            position: relative;
+            z-index: 1;
         }
 
         #site_principal_wrapper.liberado {
@@ -247,102 +451,207 @@
         }
 
         .container {
-            max-width: 820px;
+            max-width: 830px;
             margin: 0 auto;
             background: var(--panel-bg);
-            border: 1.5px solid var(--jedi-gold);
-            border-radius: 16px;
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 18px;
             padding: 0 32px 36px 32px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px var(--jedi-cyan-glow);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.78), 0 0 28px var(--accent-glow);
             overflow: hidden;
+            transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
         }
 
-        .banner-wrapper {
-            margin: 0 -32px 22px -32px;
-            border-bottom: 2px solid var(--jedi-gold);
-            background: #040914;
+        /* CABEÇALHO COMPACTO COM VERSÃO MENOR DO BRASÃO */
+        .hogwarts-header {
+            margin: 0 -32px 24px -32px;
+            padding: 18px 28px;
+            background: linear-gradient(135deg, var(--header-grad-start) 0%, var(--header-grad-end) 100%);
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+            transition: background 0.45s ease, border-color 0.45s ease;
         }
 
-        .header-img {
-            width: 100%;
-            max-height: 210px;
-            object-fit: cover;
+        .hogwarts-header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 3px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0.55;
+        }
+
+        .header-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .crest-logo-compact {
+            height: 98px;
+            width: auto;
+            flex-shrink: 0;
             display: block;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px var(--accent-glow));
+            transition: transform 0.25s ease, filter 0.25s ease;
+            user-select: none;
         }
 
-        .header-text {
-            text-align: center;
+        .crest-logo-compact:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 16px var(--accent-gold));
+        }
+
+        .header-titles {
+            text-align: left;
+            min-width: 0;
+        }
+
+        .header-eyebrow {
             font-family: 'Cinzel', serif;
-            font-size: 0.92em;
+            font-size: 0.74em;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 2.6px;
             text-transform: uppercase;
-            color: var(--jedi-cyan);
+            color: var(--accent-secondary);
             margin-bottom: 4px;
         }
 
-        h2 {
-            text-align: center;
+        .header-main-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.9em;
-            color: var(--jedi-gold-bright);
-            margin: 0 0 16px 0;
-            text-shadow: 0 0 18px rgba(212, 175, 55, 0.3);
+            font-size: 1.52em;
+            font-weight: 800;
+            color: var(--accent-gold-bright);
+            margin: 0 0 4px 0;
+            line-height: 1.15;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
         }
 
-        .padawan-greeting {
-            background: rgba(56, 189, 248, 0.08);
+        .header-subtitle {
+            font-size: 0.83em;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+            margin: 0;
+        }
+
+        .header-right-tools {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .casa-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--badge-text);
+            font-family: 'Cinzel', serif;
+            font-size: 0.76em;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+
+        .btn-lumos {
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border-subtle);
-            border-left: 4px solid var(--jedi-cyan);
-            border-radius: 8px;
-            padding: 12px 16px;
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-lumos:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold-bright);
+            background: rgba(212, 175, 55, 0.14);
+        }
+
+        .btn-lumos.ativo {
+            border-color: #fde047;
+            color: #fef08a;
+            background: rgba(250, 204, 21, 0.2);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+        }
+
+        /* SAUDAÇÃO (DUPLO CLIQUE -> MAPA DO MAROTO) */
+        .bruxo-greeting {
+            background: var(--panel-inner);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 13px 16px;
             text-align: center;
             font-size: 0.93em;
             color: var(--text-main);
             margin-bottom: 22px;
             cursor: pointer;
             user-select: none;
-            line-height: 1.5;
+            line-height: 1.55;
+            transition: border-color 0.3s ease, background 0.3s ease;
         }
 
-        .padawan-greeting em {
-            color: var(--jedi-gold-bright);
+        .bruxo-greeting:hover {
+            border-color: var(--accent-gold);
         }
 
-        /* IDENTIFICAÇÃO DO PADAWAN */
-        .padawan-auth-card {
+        .bruxo-greeting em {
+            color: var(--accent-gold-bright);
+        }
+
+        /* IDENTIFICAÇÃO DO ESTUDANTE / BRUXO */
+        .bruxo-auth-card {
             background: var(--panel-inner);
-            border: 1.5px solid var(--jedi-gold);
-            border-radius: 10px;
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 11px;
             padding: 16px 18px;
             margin-bottom: 22px;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
-        .padawan-auth-header {
+        .bruxo-auth-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             margin-bottom: 10px;
             font-family: 'Cinzel', serif;
-            font-size: 0.85em;
+            font-size: 0.84em;
             font-weight: 700;
-            color: var(--jedi-gold-bright);
+            color: var(--accent-gold-bright);
             letter-spacing: 0.5px;
         }
 
-        .padawan-auth-body {
+        .bruxo-auth-body {
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .padawan-auth-body input {
+        .bruxo-auth-body input {
             flex: 1;
             margin: 0;
         }
 
-        .padawan-badge-status {
+        .bruxo-badge-status {
             padding: 9px 14px;
             border-radius: 8px;
             font-size: 0.84em;
@@ -350,21 +659,39 @@
             white-space: nowrap;
         }
 
-        .padawan-badge-status.vazio {
-            background: rgba(250, 204, 21, 0.12);
-            border: 1px solid var(--jedi-gold);
-            color: var(--jedi-gold-bright);
+        .bruxo-badge-status.vazio {
+            background: rgba(212, 175, 55, 0.13);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold-bright);
         }
 
-        .padawan-badge-status.padawan {
-            background: rgba(16, 185, 129, 0.15);
+        .bruxo-badge-status.valido {
+            background: rgba(16, 185, 129, 0.16);
             border: 1px solid #10b981;
-            color: #34d399;
+            color: #6ee7b7;
         }
 
-        .padawan-badge-status.sith {
-            background: rgba(239, 68, 68, 0.18);
-            border: 1px solid var(--sith-red);
+        .bruxo-badge-status.grifinoria-ok {
+            background: rgba(234, 179, 8, 0.18);
+            border: 1px solid #facc15;
+            color: #fef08a;
+        }
+
+        .bruxo-badge-status.corvinal-ok {
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid #60a5fa;
+            color: #bfdbfe;
+        }
+
+        .bruxo-badge-status.lufa-ok {
+            background: rgba(234, 179, 8, 0.2);
+            border: 1px solid #eab308;
+            color: #fef08a;
+        }
+
+        .bruxo-badge-status.trouxa {
+            background: rgba(220, 38, 38, 0.18);
+            border: 1px solid var(--dark-arts-red);
             color: #fca5a5;
         }
 
@@ -372,15 +699,16 @@
         .selector-box {
             background: var(--panel-inner);
             border: 1px solid var(--border-subtle);
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 18px;
             margin-bottom: 24px;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .selector-box label {
             display: block;
             font-weight: 700;
-            color: var(--jedi-gold-bright);
+            color: var(--accent-gold-bright);
             margin-bottom: 8px;
             font-size: 0.95em;
         }
@@ -388,10 +716,10 @@
         .pecas-badge {
             margin-top: 10px;
             padding: 9px 12px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 6px;
-            color: var(--jedi-cyan);
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            border-radius: 7px;
+            color: var(--badge-text);
             font-size: 0.86em;
             font-weight: 600;
         }
@@ -408,8 +736,8 @@
 
         .section-title {
             font-family: 'Cinzel', serif;
-            color: var(--jedi-cyan);
-            font-size: 1.05em;
+            color: var(--accent-secondary);
+            font-size: 1.04em;
             font-weight: 700;
             border-bottom: 1px solid var(--border-subtle);
             padding-bottom: 6px;
@@ -419,11 +747,11 @@
 
         .nota-asterisco {
             font-size: 0.84em;
-            color: var(--jedi-gold-bright);
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--accent-gold-bright);
+            background: rgba(212, 175, 55, 0.11);
+            border: 1px solid rgba(212, 175, 55, 0.32);
             padding: 8px 12px;
-            border-radius: 6px;
+            border-radius: 7px;
             margin-bottom: 14px;
         }
 
@@ -444,21 +772,21 @@
         textarea {
             width: 100%;
             padding: 11px 14px;
-            background: #060d1f;
+            background: var(--input-bg);
             border: 1.5px solid var(--border-subtle);
             border-radius: 8px;
             color: #ffffff;
             font-family: 'Inter', sans-serif;
             font-size: 0.94em;
             outline: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
         }
 
         input[type="text"]:focus,
         select:focus,
         textarea:focus {
-            border-color: var(--jedi-cyan);
-            box-shadow: 0 0 10px var(--jedi-cyan-glow);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 11px var(--accent-glow);
         }
 
         textarea {
@@ -466,28 +794,28 @@
             resize: vertical;
         }
 
-        /* BOTÃO FORJAR */
+        /* BOTÃO CONJURAR PETIÇÕES */
         #btnGerar {
             width: 100%;
             margin-top: 24px;
             padding: 15px 20px;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 10px;
-            background: linear-gradient(135deg, #d4af37, #b48811);
-            color: #050b18;
+            background: linear-gradient(135deg, var(--btn-grad-start), var(--btn-grad-end));
+            color: var(--btn-text);
             font-family: 'Cinzel', serif;
-            font-size: 1.08em;
+            font-size: 1.06em;
             font-weight: 800;
             letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 8px 25px var(--accent-glow);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
         }
 
         #btnGerar:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.55);
+            box-shadow: 0 12px 30px var(--accent-glow);
         }
 
         #btnGerar:disabled {
@@ -495,24 +823,27 @@
             cursor: not-allowed;
         }
 
-        #btnGerar.sith-mode {
-            background: linear-gradient(135deg, #dc2626, #991b1b);
+        #btnGerar.trevas-mode {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
             color: #ffffff;
-            box-shadow: 0 8px 25px var(--sith-red-glow);
+            box-shadow: 0 8px 25px var(--dark-arts-glow);
         }
 
-        /* TOAST DO CAFÉ */
+        /* TOAST DA CERVEJA AMANTEIGADA (IDLE EASTER EGG) */
         .idle-toast {
             position: fixed;
-            bottom: -100px;
+            bottom: -120px;
             right: 20px;
+            max-width: 380px;
             background: var(--panel-inner);
-            color: var(--jedi-gold-bright);
-            border: 1.5px solid var(--jedi-cyan);
-            padding: 15px 25px;
+            color: var(--accent-gold-bright);
+            border: 1.5px solid var(--accent-gold);
+            padding: 14px 22px;
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px var(--jedi-cyan-glow);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 18px var(--accent-glow);
             font-weight: 600;
+            font-size: 0.9em;
+            line-height: 1.45;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -522,98 +853,251 @@
         }
 
         .idle-toast.show {
-            bottom: 30px;
-            animation: pulse-toast 2s infinite 1s;
+            bottom: 26px;
+            animation: pulse-toast 2.2s infinite 1s;
         }
 
         @keyframes pulse-toast {
             0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
+            50% { transform: scale(1.025); }
             100% { transform: scale(1); }
         }
 
-        @media (max-width: 650px) {
+        /* MODAL PERGAMINHO PARA EASTER EGGS (MAPA DO MAROTO / PLATAFORMA 9¾ / POMO) */
+        .pergaminho-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 12, 0.78);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10500;
+        }
+
+        .pergaminho-modal-overlay.aberto {
+            display: flex;
+            animation: fadeInPanel 0.3s ease;
+        }
+
+        .pergaminho-modal-box {
+            background: linear-gradient(160deg, #f5e6c4 0%, #e5cda0 100%);
+            color: #2b1d0e;
+            border: 3px solid #8c6222;
+            border-radius: 14px;
+            max-width: 480px;
+            width: 100%;
+            padding: 26px 24px 22px 24px;
+            text-align: center;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), inset 0 0 36px rgba(139, 90, 25, 0.28);
+            position: relative;
+        }
+
+        .pergaminho-modal-titulo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15em;
+            font-weight: 800;
+            color: #5c2808;
+            margin: 0 0 12px 0;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .pergaminho-modal-texto {
+            font-size: 0.96em;
+            line-height: 1.6;
+            color: #36220e;
+            margin: 0 0 18px 0;
+            white-space: pre-line;
+        }
+
+        .pergaminho-modal-btn {
+            background: linear-gradient(135deg, #6e2c0d, #441906);
+            color: #f8e5bc;
+            border: 1px solid #a87528;
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pergaminho-modal-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(92, 40, 8, 0.45);
+        }
+
+        /* POMO DE OURO VOADOR (EASTER EGG DE TRIPLO CLIQUE NO BRASÃO) */
+        .pomo-de-ouro {
+            position: fixed;
+            top: 24%;
+            left: -90px;
+            z-index: 11000;
+            pointer-events: none;
+            display: none;
+            filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.9));
+        }
+
+        .pomo-de-ouro.voando {
+            display: block;
+            animation: vooPomo 2.4s cubic-bezier(0.32, 0.05, 0.68, 0.95) forwards;
+        }
+
+        @keyframes vooPomo {
+            0%   { left: -90px; top: 28%; transform: rotate(-8deg) scale(0.9); }
+            25%  { top: 14%; transform: rotate(10deg) scale(1.12); }
+            50%  { top: 34%; transform: rotate(-12deg) scale(1.05); }
+            75%  { top: 16%; transform: rotate(8deg) scale(1.15); }
+            100% { left: calc(100vw + 110px); top: 22%; transform: rotate(0deg) scale(0.95); }
+        }
+
+        @media (max-width: 680px) {
             .container { padding: 0 16px 25px 16px; }
-            .banner-wrapper { margin: 0 -16px 20px -16px; }
-            .padawan-auth-body { flex-direction: column; align-items: stretch; }
+            .hogwarts-header {
+                margin: 0 -16px 20px -16px;
+                padding: 16px;
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+            .header-brand-left {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .header-titles {
+                text-align: center;
+            }
+            .crest-logo-compact {
+                height: 88px;
+            }
+            .header-right-tools {
+                align-items: center;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .bruxo-auth-body { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
 
 <!-- ===================================================================== -->
-<!-- PORTAL DE ENTRADA JEDI (PRIMEIRO GIF -> VALIDAÇÃO -> SEGUNDO GIF)     -->
+<!-- PORTAL DE ENTRADA HOGWARTS (PRIMEIRO GIF -> VALIDAÇÃO -> TRANSIÇÃO)   -->
 <!-- ===================================================================== -->
-<div id="portal_jedi_overlay" class="portal-overlay">
+<div id="portal_hogwarts_overlay" class="portal-overlay">
     <div id="portal_card_box" class="portal-card">
+        <div class="portal-mini-emblema">🦉 EAJ • UNAERP • BANCA CÍVEL</div>
         <div class="portal-gif-box">
-            <img 
-                id="img_primeiro_gif" 
-                src="modelos/primeiro.gif" 
-                onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg=1;this.src='modelos/primeiro.jpg';}" 
-                alt="Guardião da Ordem Jedi">
+            <img
+                id="img_portal_gif"
+                src="modelos/portal-hogwarts.gif"
+                alt="Portal da Biblioteca da Banca Juris Patronum">
         </div>
-        <h1 class="portal-titulo">Ordem Jedi • Escritório de Assistência Jurídica</h1>
+        <h1 class="portal-titulo">Banca Juris Patronum • Assistência Jurídica</h1>
         <p class="portal-subtitulo">
-            Alto lá, viajante! Apenas <strong>Padawans autorizados</strong> podem acessar a Forja.<br>
-            Informe seu nome completo para iniciar o salto:
+            Alto lá! Apenas <strong>bruxos e bruxas inscritos no Livro de Admissão</strong> podem acessar o Grimório.<br>
+            Informe seu nome completo para atravessar o portal:
         </p>
-        <input 
-            type="text" 
-            id="portal_nome_input" 
-            class="portal-input" 
-            placeholder="Digite seu nome completo de Padawan..." 
+        <input
+            type="text"
+            id="portal_nome_input"
+            class="portal-input"
+            placeholder="Digite seu nome completo de estudante..."
             autocomplete="off"
             onkeydown="if(event.key === 'Enter'){ event.preventDefault(); validarEntradaPortal(); }">
         <button type="button" id="btn_entrar_portal" onclick="validarEntradaPortal()">
-            🚀 Iniciar Salto
+            ✨ Atravessar o Portal
         </button>
         <div id="portal_feedback" class="portal-feedback"></div>
     </div>
 </div>
 
-<!-- TELA DE TRANSIÇÃO NO HIPERESPAÇO (SEGUNDO GIF) -->
-<div id="hiperespaco_stage" class="hiperespaco-stage">
-    <img 
-        id="img_segundo_gif" 
-        src="modelos/segundo.gif" 
-        onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg=1;this.src='modelos/segundo.jpg';}" 
-        alt="Salto no Hiperespaço">
-    <div id="hiperespaco_legenda" class="hiperespaco-legenda">✨ SALTANDO PARA A FORJA JEDI...</div>
+<!-- TELA DE TRANSIÇÃO MÁGICA (GIF TEMÁTICO PADRÃO OU DA CASA) -->
+<div id="aparatar_stage" class="aparatar-stage">
+    <img
+        id="img_transicao_gif"
+        src="modelos/transicao-hogwarts.gif"
+        alt="Passagem Mágica para o Grimório">
+    <div id="aparatar_legenda" class="aparatar-legenda">✨ APARATANDO PARA A BANCA JURIS PATRONUM...</div>
+</div>
+
+<!-- POMO DE OURO ANIMADO (EASTER EGG DO BRASÃO) -->
+<div id="pomo_de_ouro" class="pomo-de-ouro" aria-hidden="true">
+    <svg width="76" height="36" viewBox="0 0 76 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 18 C22 5, 6 4, 2 10 C10 13, 18 16, 30 19 Z" fill="#fef9c3" fill-opacity="0.92"/>
+        <path d="M44 18 C54 5, 70 4, 74 10 C66 13, 58 16, 46 19 Z" fill="#fef9c3" fill-opacity="0.92"/>
+        <circle cx="38" cy="19" r="9" fill="url(#snitchGrad)" stroke="#92400e" stroke-width="1.3"/>
+        <path d="M32 16 Q38 12 44 16" stroke="#fef08a" stroke-width="1.2" fill="none"/>
+        <defs>
+            <radialGradient id="snitchGrad" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="55%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#a16207"/>
+            </radialGradient>
+        </defs>
+    </svg>
+</div>
+
+<!-- MODAL PERGAMINHO PARA OS NOVOS EASTER EGGS -->
+<div id="pergaminho_modal" class="pergaminho-modal-overlay" onclick="if(event.target === this) fecharPergaminhoModal();">
+    <div class="pergaminho-modal-box">
+        <div id="pergaminho_modal_titulo" class="pergaminho-modal-titulo">📜 Mapa do Maroto</div>
+        <div id="pergaminho_modal_texto" class="pergaminho-modal-texto"></div>
+        <button type="button" class="pergaminho-modal-btn" onclick="fecharPergaminhoModal()">✨ Malfeito Feito</button>
+    </div>
 </div>
 
 <!-- ===================================================================== -->
-<!-- CONTEÚDO PRINCIPAL DA FORJA (LIBERADO APÓS O SEGUNDO GIF)             -->
+<!-- CONTEÚDO PRINCIPAL DO GRIMÓRIO (LIBERADO APÓS A TRANSIÇÃO)            -->
 <!-- ===================================================================== -->
 <div id="site_principal_wrapper">
     <div class="container">
-        <div class="banner-wrapper">
-            <img src="modelos/cabecalho.png" alt="EAJ - The Jedi Order" class="header-img">
-        </div>
-        
-        <div class="header-text">The Jedi Order</div>
-        <h2>Forja de Documentos</h2>
-        
-        <div class="padawan-greeting" ondblclick="revelarSegredo()" title="Sente alguma perturbação na Força? Dê um duplo clique.">
-            Bom dia! Petições forjar, vocês devem!<br>
-            <em>Que a Força esteja com vocês, jovens padawans.</em>
-        </div>
-
-        <div class="padawan-auth-card">
-            <div class="padawan-auth-header">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span>⚔️</span>
-                    <label for="nome_bad_boy">IDENTIFICAÇÃO DO PADAWAN (CONFIRME SEU NOME COMPLETO PARA FORJAR)</label>
+        <!-- NOVO CABEÇALHO COMPACTO COM VERSÃO MENOR DO BRASÃO -->
+        <header class="hogwarts-header">
+            <div class="header-brand-left">
+                <img
+                    src="modelos/brasao-juris-patronum.png"
+                    alt="Brasão Banca Juris Patronum • EAJ UNAERP"
+                    class="crest-logo-compact"
+                    onclick="registrarCliqueBrasao()"
+                    title="Banca Juris Patronum • Justitia et Magia">
+                <div class="header-titles">
+                    <div class="header-eyebrow">EAJ • UNAERP • BANCA CÍVEL</div>
+                    <h2 class="header-main-title">Banca Juris Patronum</h2>
+                    <p class="header-subtitle">Grimório de Petições • Assistência Jurídica — <em>Justitia et Magia</em></p>
                 </div>
             </div>
-            <div class="padawan-auth-body">
-                <input type="text" id="nome_bad_boy" placeholder="Repita seu nome completo de Padawan para assinar as peças..." oninput="atualizarBotao()">
-                <div id="padawan_badge" class="padawan-badge-status vazio">⚠️ Repita seu nome completo para forjar</div>
+            <div class="header-right-tools">
+                <div id="casa_pill_badge" class="casa-pill">🦉 Escola de Magia Jurídica</div>
+                <button type="button" id="btn_lumos" class="btn-lumos" onclick="alternarLumos()" title="Iluminar ou suavizar o pergaminho">🪄 Lumos</button>
+            </div>
+        </header>
+
+        <div id="bruxo_greeting" class="bruxo-greeting" ondblclick="revelarMapaDoMaroto()" title="Juro solenemente não fazer nada de bom... Dê um duplo clique para revelar o Mapa.">
+            Bom dia! Que a precisão jurídica e a magia guiem sua pena hoje!<br>
+            <em>Justitia et Magia — Banca Juris Patronum • EAJ/UNAERP.</em>
+        </div>
+
+        <div class="bruxo-auth-card">
+            <div class="bruxo-auth-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="auth_icon_casa">🪶</span>
+                    <label for="nome_bad_boy">ASSINATURA NO PERGAMINHO (CONFIRME SEU NOME COMPLETO PARA GERAR AS PEÇAS)</label>
+                </div>
+            </div>
+            <div class="bruxo-auth-body">
+                <input type="text" id="nome_bad_boy" placeholder="Repita seu nome completo autorizado para assinar as petições..." oninput="atualizarBotao()">
+                <div id="bruxo_badge" class="bruxo-badge-status vazio">⚠️ Repita seu nome completo para assinar</div>
             </div>
         </div>
 
         <div class="selector-box">
-            <label for="tipo_peca">Selecione a peça que deseja forjar:</label>
+            <label for="tipo_peca">Selecione a peça que deseja gerar:</label>
             <select id="tipo_peca" onchange="alternarFormulario()">
                 <option value="habilitacao">Habilitação</option>
                 <option value="procuracao_gratuidade">Procuração e Gratuidade</option>
@@ -635,7 +1119,7 @@
         <!-- BLOCO 1: HABILITAÇÃO -->
         <div id="bloco_habilitacao" class="bloco-peca ativo">
             <div class="section-title">Dados da Habilitação</div>
-            <div class="campo"><label>Vara (ex: 1ª):</label><input type="text" id="hab_vara" placeholder="1ª" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (ex: 1ª):</label><input type="text" id="hab_vara" placeholder="1ª" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="hab_competencia">
                     <option value="CÍVEL">CÍVEL</option>
@@ -685,7 +1169,7 @@
         <!-- BLOCO 2: NEGATIVA GERAL -->
         <div id="bloco_negativa_geral" class="bloco-peca">
             <div class="section-title">Dados da Contestação por Negativa Geral</div>
-            <div class="campo"><label>Vara (ex: 1ª):</label><input type="text" id="neg_vara" placeholder="1ª" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (ex: 1ª):</label><input type="text" id="neg_vara" placeholder="1ª" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="neg_competencia">
                     <option value="CÍVEL">CÍVEL</option>
@@ -702,7 +1186,7 @@
         <!-- BLOCO 3: DESBLOQUEIO -->
         <div id="bloco_desbloqueio" class="bloco-peca">
             <div class="section-title">Dados do Processo e das Partes</div>
-            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="desb_vara" placeholder="1" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="desb_vara" placeholder="1" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="desb_competencia">
                     <option value="CÍVEL">CÍVEL</option>
@@ -739,7 +1223,7 @@
         <!-- BLOCO 4: CITAÇÃO POR EDITAL -->
         <div id="bloco_citacao_edital" class="bloco-peca">
             <div class="section-title">Dados do Pedido de Citação por Edital</div>
-            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="ced_vara" placeholder="1" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="ced_vara" placeholder="1" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="ced_competencia">
                     <option value="CÍVEL">CÍVEL</option>
@@ -756,7 +1240,7 @@
         <!-- BLOCO 5: INTIMAÇÃO PESSOAL -->
         <div id="bloco_intimacao_pessoal" class="bloco-peca">
             <div class="section-title">Dados do Pedido de Intimação Pessoal</div>
-            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="int_vara" placeholder="1" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="int_vara" placeholder="1" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="int_competencia">
                     <option value="CÍVEL">CÍVEL</option>
@@ -773,7 +1257,7 @@
         <!-- BLOCO 6: PENHORA SISBAJUD -->
         <div id="bloco_penhora_sisbajud" class="bloco-peca">
             <div class="section-title">Dados do Pedido de Penhora SISBAJUD</div>
-            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="sis_vara" placeholder="1" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="sis_vara" placeholder="1" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="sis_competencia">
                     <option value="DE FAMÍLIA E SUCESSÕES">DE FAMÍLIA E SUCESSÕES</option>
@@ -791,7 +1275,7 @@
         <!-- BLOCO 7: OFÍCIO LOCALIZAR -->
         <div id="bloco_oficio_localizar" class="bloco-peca">
             <div class="section-title">Dados do Pedido de Expedição de Ofício (Localizar Parte Contrária)</div>
-            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="ofi_vara" placeholder="1" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="ofi_vara" placeholder="1" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Competência / Especialidade:</label>
                 <select id="ofi_competencia">
                     <option value="CÍVEL">CÍVEL</option>
@@ -816,7 +1300,7 @@
             <div class="campo"><label>CPF:</label><input type="text" id="ini_cpf" placeholder="000.000.000-00"></div>
             <div class="campo"><label>Endereço Completo:</label><input type="text" id="ini_endereco" placeholder="Ex: Rua Paranapanema, 345, Ribeirão Preto-SP"></div>
             <div class="section-title">Dados da Petição Inicial *</div>
-            <div class="campo"><label>Vara* (ex: 1ª):</label><input type="text" id="ini_vara" placeholder="Deixe em branco se for a distribuir" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara* (ex: 1ª):</label><input type="text" id="ini_vara" placeholder="Deixe em branco se for a distribuir" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Nome Completo do Requerido*:</label><input type="text" id="ini_nome_requerido" placeholder="Ex: Ericlis Gonçalves"></div>
             <div class="campo"><label>Profissão do Requerido*:</label><input type="text" id="ini_profissao_requerido" placeholder="Ex: desenvolvedor de sistemas"></div>
             <div class="campo"><label>RG do Requerido*:</label><input type="text" id="ini_rg_requerido" placeholder="00.000.000-0"></div>
@@ -837,7 +1321,7 @@
         <!-- BLOCO 9: CONTESTAÇÃO (PAI) -->
         <div id="bloco_contestacao_pai" class="bloco-peca">
             <div class="section-title">Dados do Processo</div>
-            <div class="campo"><label>Vara (ex: 1ª):</label><input type="text" id="cpai_vara" placeholder="Ex: 1ª" onkeyup="verificarOrdem66(this)"></div>
+            <div class="campo"><label>Vara (ex: 1ª):</label><input type="text" id="cpai_vara" placeholder="Ex: 1ª" onkeyup="verificarFeiticoVara(this)"></div>
             <div class="campo"><label>Número do Processo:</label><input type="text" id="cpai_numero" placeholder="0000000-00.0000.0.00.0000"></div>
             <div class="campo"><label>Tipo de Ação:</label><input type="text" id="cpai_tipo_de_acao" placeholder="Ex: Ação de Guarda c/c Alimentos"></div>
             <div class="campo"><label>Ofício Defensoria (Nº):</label><input type="text" id="cpai_n_oficio_defensoria" placeholder="Ex: 1234/2026"></div>
@@ -870,11 +1354,11 @@
             <div class="campo"><label>Percentual do Salário Mínimo (Se desempregado):</label><input type="text" id="cpai_percentual_salario_minimo_proposto" placeholder="Ex: 30"></div>
         </div>
 
-        <button type="button" id="btnGerar" onclick="gerarDocumentos()">Forjar Petições</button>
+        <button type="button" id="btnGerar" onclick="gerarDocumentos()">✨ Conjurar Petições</button>
     </div>
 
-    <div id="idle-toast" class="idle-toast" onclick="limparTimerCafe()">
-        ☕ Muita calma nessa Força... Precisa de ajuda ou um café, padawan? 
+    <div id="idle-toast" class="idle-toast" onclick="limparTimerPausa(true)">
+        🍺 Pausa na redação? Que tal uma Cerveja Amanteigada no Três Vassouras ou um chá com o Hagrid?
     </div>
 </div>
 
@@ -883,41 +1367,53 @@
 <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
 
 <script>
-// URL DO SCRIPT DO RELATÓRIO DA FORJA (PLANILHA)
+// URL DO SCRIPT DO RELATÓRIO (PLANILHA — MANTIDA INTACTA)
 const URL_PLANILHA_JEDI = "https://script.google.com/macros/s/AKfycbzvfsh-NOIrdvAVnTrTR7q1JurdLpnaPBjsn8NxcKy2WEWewcf11DSZDaGNz5V8-zqPpg/exec";
 
-const audioForja = new Audio('modelos/som-jedi.mp3');
-const audioAbertura = new Audio('modelos/abertura.mp3');
+// =====================================================================
+// NOVOS SONS MÁGICOS DE HOGWARTS (PASTA modelos/)
+// =====================================================================
+const audioFeitico = new Audio('modelos/som-feitico.wav');
+const audioAberturaHogwarts = new Audio('modelos/abertura-hogwarts.wav');
+const audioSonserina = new Audio('modelos/som-sonserina.wav');
+const audioGrifinoria = new Audio('modelos/som-grifinoria.wav');
+const audioCorvinal = new Audio('modelos/som-corvinal.wav');
+const audioLufaLufa = new Audio('modelos/som-lufa-lufa.wav');
+const audioCoruja = new Audio('modelos/som-coruja.wav');
 let timerAbertura = null;
 
-function tocarAbertura26s() {
+function tocarAudioSeguro(audioObj) {
+    if (!audioObj) return;
+    try {
+        audioObj.pause();
+        audioObj.currentTime = 0;
+        audioObj.play().catch(erro => console.log("Áudio aguardando interação:", erro));
+    } catch (e) {
+        console.log("Erro ao tocar áudio:", e);
+    }
+}
+
+function pararAberturaHogwarts() {
     if (timerAbertura) {
         clearTimeout(timerAbertura);
         timerAbertura = null;
     }
-    audioAbertura.pause();
-    audioAbertura.currentTime = 0;
-
-    audioAbertura.play().then(() => {
-        timerAbertura = setTimeout(() => {
-            audioAbertura.pause();
-            audioAbertura.currentTime = 0;
-            timerAbertura = null;
-        }, 26000);
-    }).catch(erro => console.log("Erro ao reproduzir abertura.mp3:", erro));
+    audioAberturaHogwarts.pause();
+    audioAberturaHogwarts.currentTime = 0;
 }
 
-audioAbertura.addEventListener('timeupdate', () => {
-    if (audioAbertura.currentTime >= 26) {
-        audioAbertura.pause();
-        audioAbertura.currentTime = 0;
-        if (timerAbertura) {
-            clearTimeout(timerAbertura);
-            timerAbertura = null;
-        }
-    }
-});
+function tocarAberturaHogwarts() {
+    pararAberturaHogwarts();
+    audioAberturaHogwarts.play().then(() => {
+        timerAbertura = setTimeout(() => {
+            pararAberturaHogwarts();
+        }, 19000);
+    }).catch(erro => console.log("Erro ao reproduzir abertura-hogwarts.wav:", erro));
+}
 
+// =====================================================================
+// CONFIGURAÇÃO DE DESCRIÇÕES DAS PEÇAS (MANTIDA INTACTA)
+// =====================================================================
 const DESCRICOES_PACOTE = {
     habilitacao: "📄 Documentos gerados: Habilitação + Procuração + Gratuidade",
     procuracao_gratuidade: "📄 Documentos gerados: Procuração + Gratuidade",
@@ -949,25 +1445,17 @@ function alternarFormulario() {
     if (infoPacote && DESCRICOES_PACOTE[tipo]) {
         infoPacote.innerText = DESCRICOES_PACOTE[tipo];
     }
-    verificarOrdem66Ativa();
+    verificarFeiticoVaraAtivo();
 }
 
-function revelarSegredo() {
-    tocarAbertura26s();
-    const frasesYoda = [
-        "Faça ou não faça. A tentativa não existe. (Principalmente na qualificação da parte!)",
-        "O medo é o caminho para o lado sombrio. E não protocolar no prazo também.",
-        "Passar o que aprendeu, você deve. Ajude seu colega padawan ao lado.",
-        "Um Jedi usa a Força para o conhecimento e a defesa. Nunca para bater no teclado."
-    ];
-    alert("🥷 HOLOCRON SECRETO DESBLOQUEADO:\n\n" + frasesYoda[Math.floor(Math.random() * frasesYoda.length)]);
-}
+// =====================================================================
+// LISTA DE ESTUDANTES AUTORIZADOS & CASAS (SONSERINA / GRIFINÓRIA)
+// =====================================================================
+const TEXTO_BOTAO_PADRAO = "✨ Conjurar Petições";
+const TEXTO_NAO_AUTORIZADO = "Você não consta no Livro de Admissão";
 
-const TEXTO_BOTAO_PADRAO = "Forjar Petições";
-const TEXTO_NAO_PADAWAN = "não acho que você seja um padawan";
-
-// LISTA EXCLUSIVA DE PADAWANS AUTORIZADOS (NOMES COMPLETOS)
-const PADAWANS = [
+// LISTA EXCLUSIVA DE ALUNOS AUTORIZADOS (MANTIDA INTACTA)
+const ALUNOS_AUTORIZADOS = [
     "joao miguel fontes chueng",
     "filipe eduardo maglio colus",
     "pedro otavio torrieri",
@@ -976,6 +1464,70 @@ const PADAWANS = [
     "helena ballera",
     "marco aurelio"
 ];
+
+// TEMATIZAÇÃO POR CASA:
+// Aluno 18 (João Miguel) -> Sonserina | Aluno 08 (Filipe) -> Grifinória
+// Marco Aurélio -> Corvinal | Jennyfer Amaro -> Lufa-Lufa
+const CASAS_POR_ALUNO = {
+    "joao miguel fontes chueng": {
+        id: "sonserina",
+        classeBody: "casa-sonserina",
+        classeTransicao: "tema-sonserina",
+        nomeCasa: "Sonserina",
+        numeroAluno: "18",
+        icone: "🐍",
+        badgeHeader: "🐍 Casa Sonserina • Aluno 18",
+        gifTransicao: "modelos/transicao-sonserina.gif",
+        legendaTransicao: (nome) => `🐍 BEM-VINDO À SONSERINA, ${nome.toUpperCase()} • ENTRANDO NAS MASMORRAS...`,
+        saudacaoHtml: `Saudações, Bruxo da <strong>Sonserina</strong>! Que a astúcia, a estratégia e a precisão conduzam suas petições.<br><em>"Os astutos alcançam grandes feitos" — Banca Juris Patronum • Aluno 18.</em>`,
+        botaoTexto: "🐍 Conjurar Petições (Sonserina)",
+        somEntrada: audioSonserina
+    },
+    "filipe eduardo maglio colus": {
+        id: "grifinoria",
+        classeBody: "casa-grifinoria",
+        classeTransicao: "tema-grifinoria",
+        nomeCasa: "Grifinória",
+        numeroAluno: "08",
+        icone: "🦁",
+        badgeHeader: "🦁 Casa Grifinória • Aluno 08",
+        gifTransicao: "modelos/transicao-grifinoria.gif",
+        legendaTransicao: (nome) => `🦁 BEM-VINDO À GRIFINÓRIA, ${nome.toUpperCase()} • SUBINDO À TORRE...`,
+        saudacaoHtml: `Saudações, Bruxo da <strong>Grifinória</strong>! Que a coragem, a nobreza e o senso de justiça guiem cada peça.<br><em>"Onde habitam os corações indômitos" — Banca Juris Patronum • Aluno 08.</em>`,
+        botaoTexto: "🦁 Conjurar Petições (Grifinória)",
+        somEntrada: audioGrifinoria
+    },
+    "marco aurelio": {
+        id: "corvinal",
+        classeBody: "casa-corvinal",
+        classeTransicao: "tema-corvinal",
+        nomeCasa: "Corvinal",
+        numeroAluno: "",
+        icone: "🦅",
+        badgeHeader: "🦅 Casa Corvinal",
+        gifTransicao: "modelos/transicao-corvinal.gif",
+        legendaTransicao: (nome) => `🦅 BEM-VINDO À CORVINAL, ${nome.toUpperCase()} • SUBINDO À TORRE DE ASTRONOMIA...`,
+        saudacaoHtml: `Saudações, Bruxo da <strong>Corvinal</strong>! Que a sabedoria, a clareza e a erudição jurídica iluminem cada petição.<br><em>"Espírito sem limites é o maior tesouro do homem" — Banca Juris Patronum • Corvinal.</em>`,
+        botaoTexto: "🦅 Conjurar Petições (Corvinal)",
+        somEntrada: audioCorvinal
+    },
+    "jennyfer amaro": {
+        id: "lufa-lufa",
+        classeBody: "casa-lufa-lufa",
+        classeTransicao: "tema-lufa-lufa",
+        nomeCasa: "Lufa-Lufa",
+        numeroAluno: "",
+        icone: "🦡",
+        badgeHeader: "🦡 Casa Lufa-Lufa",
+        gifTransicao: "modelos/transicao-lufa-lufa.gif",
+        legendaTransicao: (nome) => `🦡 BEM-VINDA À LUFA-LUFA, ${nome.toUpperCase()} • ENTRANDO NA SALA COMUNAL...`,
+        saudacaoHtml: `Saudações, Bruxa da <strong>Lufa-Lufa</strong>! Que a lealdade, a dedicação e o senso de justiça brilhem em cada petição.<br><em>"Onde são justos e leais" — Banca Juris Patronum • Lufa-Lufa.</em>`,
+        botaoTexto: "🦡 Conjurar Petições (Lufa-Lufa)",
+        somEntrada: audioLufaLufa
+    }
+};
+
+let casaDoPortalAtual = null;
 
 function normalizar(texto) {
     if (!texto) return "";
@@ -987,51 +1539,89 @@ function normalizar(texto) {
         .replace(/\s+/g, " ");
 }
 
-function ehNomePadawanValido(texto) {
+function ehAlunoAutorizado(texto) {
     const nomeNorm = normalizar(texto);
     if (!nomeNorm) return false;
-    return PADAWANS.includes(nomeNorm);
+    return ALUNOS_AUTORIZADOS.includes(nomeNorm);
 }
 
-function ehNomeSith(texto) {
+function ehNomeNaoAutorizado(texto) {
     const nomeNorm = normalizar(texto);
     if (!nomeNorm) return false;
-    return !PADAWANS.includes(nomeNorm);
+    return !ALUNOS_AUTORIZADOS.includes(nomeNorm);
+}
+
+function obterCasaDoAluno(texto) {
+    const nomeNorm = normalizar(texto);
+    if (!nomeNorm) return null;
+    return CASAS_POR_ALUNO[nomeNorm] || null;
+}
+
+function aplicarTemaCasa(casaConfig) {
+    document.body.classList.remove('casa-sonserina', 'casa-grifinoria', 'casa-corvinal', 'casa-lufa-lufa');
+
+    const pill = document.getElementById('casa_pill_badge');
+    const greeting = document.getElementById('bruxo_greeting');
+    const authIcon = document.getElementById('auth_icon_casa');
+
+    if (casaConfig) {
+        document.body.classList.add(casaConfig.classeBody);
+        if (pill) pill.innerText = casaConfig.badgeHeader;
+        if (greeting) greeting.innerHTML = casaConfig.saudacaoHtml;
+        if (authIcon) authIcon.innerText = casaConfig.icone;
+    } else {
+        if (pill) pill.innerText = "🦉 Escola de Magia Jurídica";
+        if (greeting) {
+            greeting.innerHTML = `Bom dia! Que a precisão jurídica e a magia guiem sua pena hoje!<br><em>Justitia et Magia — Banca Juris Patronum • EAJ/UNAERP.</em>`;
+        }
+        if (authIcon) authIcon.innerText = "🪶";
+    }
+}
+
+function obterCasaEfetiva() {
+    const campoInterno = document.getElementById('nome_bad_boy');
+    const nomeInterno = campoInterno ? campoInterno.value.trim() : "";
+    if (nomeInterno && ehAlunoAutorizado(nomeInterno)) {
+        return obterCasaDoAluno(nomeInterno);
+    }
+    return casaDoPortalAtual;
 }
 
 // =====================================================================
-// PORTAL DE ENTRADA JEDI (PRIMEIRO GIF -> VALIDAÇÃO -> SEGUNDO GIF)
+// PORTAL DE ENTRADA HOGWARTS (PORTAL GIF -> VALIDAÇÃO -> TRANSIÇÃO)
 // =====================================================================
 function validarEntradaPortal() {
     const input = document.getElementById('portal_nome_input');
     const feedback = document.getElementById('portal_feedback');
     const cardBox = document.getElementById('portal_card_box');
     const btnEntrar = document.getElementById('btn_entrar_portal');
-    const overlay = document.getElementById('portal_jedi_overlay');
-    const hiperespaco = document.getElementById('hiperespaco_stage');
-    const legenda = document.getElementById('hiperespaco_legenda');
+    const overlay = document.getElementById('portal_hogwarts_overlay');
+    const stage = document.getElementById('aparatar_stage');
+    const imgTransicao = document.getElementById('img_transicao_gif');
+    const legenda = document.getElementById('aparatar_legenda');
     const siteWrapper = document.getElementById('site_principal_wrapper');
 
     const nomeDigitado = input ? input.value.trim() : "";
     const nomeNorm = normalizar(nomeDigitado);
 
-    cardBox.classList.remove('portal-sith-alerta');
-    btnEntrar.classList.remove('sith-mode');
+    cardBox.classList.remove('portal-trevas-alerta');
+    btnEntrar.classList.remove('trevas-mode');
     feedback.className = 'portal-feedback';
     feedback.innerText = '';
 
     if (nomeNorm === "") {
-        feedback.className = 'portal-feedback erro-padawan';
-        feedback.innerText = "⚠️ Identifique-se primeiro, jovem Padawan. O portal não abre sem seu nome completo.";
+        feedback.className = 'portal-feedback erro-bruxo';
+        feedback.innerText = "🪶 Identifique-se primeiro! O Livro de Admissão não abre sem seu nome completo.";
         if (input) input.focus();
         return;
     }
 
-    if (!ehNomePadawanValido(nomeDigitado)) {
-        cardBox.classList.add('portal-sith-alerta');
-        btnEntrar.classList.add('sith-mode');
-        feedback.className = 'portal-feedback erro-sith';
-        feedback.innerHTML = "🔴 PERTURBAÇÃO NA FORÇA! Presença Sith detectada.<br>Seu nome não consta nos arquivos do Templo Jedi. O acesso à Forja está bloqueado para o Lado Sombrio!";
+    if (!ehAlunoAutorizado(nomeDigitado)) {
+        cardBox.classList.add('portal-trevas-alerta');
+        btnEntrar.classList.add('trevas-mode');
+        feedback.className = 'portal-feedback erro-trouxa';
+        feedback.innerHTML = "⚡ FEITIÇO REPELLO MUGGLETUM ATIVADO!<br>Os Srs. Aluado, Rabicho, Almofadinhas e Pontas informam que seu nome não consta no Livro de Admissão da Banca Juris Patronum.";
+        tocarAudioSeguro(audioCoruja);
         if (input) {
             input.value = "";
             input.focus();
@@ -1039,14 +1629,28 @@ function validarEntradaPortal() {
         return;
     }
 
-    overlay.classList.add('oculto');
-    if (legenda) {
-        legenda.innerText = `✨ BEM-VINDO, PADAWAN ${nomeDigitado.toUpperCase()} • SALTANDO PARA A FORJA...`;
+    const casa = obterCasaDoAluno(nomeDigitado);
+    casaDoPortalAtual = casa;
+    aplicarTemaCasa(casa);
+
+    // Prepara GIF e trilha sonora de entrada (específicos para a Casa do aluno ou padrão Hogwarts)
+    stage.classList.remove('tema-sonserina', 'tema-grifinoria', 'tema-corvinal', 'tema-lufa-lufa');
+    if (casa) {
+        stage.classList.add(casa.classeTransicao);
+        if (imgTransicao) imgTransicao.src = casa.gifTransicao;
+        if (legenda) legenda.innerText = casa.legendaTransicao(nomeDigitado);
+        tocarAudioSeguro(casa.somEntrada);
+    } else {
+        if (imgTransicao) imgTransicao.src = 'modelos/transicao-hogwarts.gif';
+        if (legenda) legenda.innerText = `✨ BEM-VINDO(A), ${nomeDigitado.toUpperCase()} • APARATANDO PARA O GRIMÓRIO...`;
+        tocarAudioSeguro(audioFeitico);
     }
-    hiperespaco.classList.add('ativo');
+
+    overlay.classList.add('oculto');
+    stage.classList.add('ativo');
 
     setTimeout(() => {
-        hiperespaco.classList.remove('ativo');
+        stage.classList.remove('ativo');
         siteWrapper.classList.add('liberado');
 
         const campoInterno = document.getElementById('nome_bad_boy');
@@ -1057,13 +1661,13 @@ function validarEntradaPortal() {
     }, 2800);
 }
 
-function nomeEhPadawan() {
+function nomeEhAutorizado() {
     const input = document.getElementById('nome_bad_boy');
     if (!input) return false;
-    return ehNomePadawanValido(input.value);
+    return ehAlunoAutorizado(input.value);
 }
 
-function obterPadawanAtual() {
+function obterAlunoAtual() {
     const input = document.getElementById('nome_bad_boy');
     return input ? input.value.trim() : "";
 }
@@ -1079,96 +1683,224 @@ function obterVaraAtual() {
     return el ? el.value.trim() : "";
 }
 
-function verificarOrdem66Ativa() {
-    const vara = obterVaraAtual();
-    if (vara === "66" || vara === "66ª") {
-        document.body.classList.add('sith-theme');
+// =====================================================================
+// NOVOS EASTER EGGS DE HOGWARTS
+// =====================================================================
+function abrirPergaminhoModal(titulo, texto) {
+    const modal = document.getElementById('pergaminho_modal');
+    const elTitulo = document.getElementById('pergaminho_modal_titulo');
+    const elTexto = document.getElementById('pergaminho_modal_texto');
+    if (elTitulo) elTitulo.innerText = titulo;
+    if (elTexto) elTexto.innerText = texto;
+    if (modal) modal.classList.add('aberto');
+}
+
+function fecharPergaminhoModal() {
+    const modal = document.getElementById('pergaminho_modal');
+    if (modal) modal.classList.remove('aberto');
+    pararAberturaHogwarts();
+}
+
+// EASTER EGG 1: Duplo clique na saudação -> Mapa do Maroto + abertura-hogwarts.wav
+function revelarMapaDoMaroto() {
+    tocarAberturaHogwarts();
+    const casa = obterCasaEfetiva();
+    const nomeCasaTexto = casa ? casa.nomeCasa : "Banca Juris Patronum";
+    const frasesHogwarts = [
+        "\"Palavras são, na minha nada humilde opinião, nossa inesgotável fonte de magia — especialmente em uma petição bem fundamentada.\" — Alvo Dumbledore",
+        "\"Não basta agitar a varinha: é 'LeviÔsa', não 'LeviosÁ' — e na qualificação da parte, confira sempre o CPF e o endereço!\" — Hermione Granger",
+        "\"Os Srs. Aluado, Rabicho, Almofadinhas e Pontas recomendam revisar o número do processo e os prazos antes de protocolar.\" — Mapa do Maroto",
+        "\"São as nossas escolhas — e os nossos pedidos subsidiários — que revelam o que realmente somos.\" — Alvo Dumbledore",
+        `\"Dez pontos para ${nomeCasaTexto} pela organização impecável na Banca Cível!\" — Profa. Minerva McGonagall`
+    ];
+    abrirPergaminhoModal(
+        "🗺️ Mapa do Maroto Desbloqueado",
+        "\"Juro solenemente não fazer nada de bom...\"\n\n" + frasesHogwarts[Math.floor(Math.random() * frasesHogwarts.length)]
+    );
+}
+
+// EASTER EGG 2: Campo Vara -> "9 3/4" / "9¾" (Expresso de Hogwarts) ou "azkaban" / "voldemort" (Patronum!)
+let ultimoEasterVara = "";
+
+function verificarFeiticoVaraAtivo() {
+    const varaNorm = normalizar(obterVaraAtual());
+    const ehTrevasVara = (varaNorm === "azkaban" || varaNorm === "voldemort");
+    if (ehTrevasVara) {
+        document.body.classList.add('trouxa-alerta');
     } else {
         const input = document.getElementById('nome_bad_boy');
-        const ehSith = ehNomeSith(input ? input.value : "");
-        if (!ehSith) document.body.classList.remove('sith-theme');
+        const ehTrouxa = ehNomeNaoAutorizado(input ? input.value : "");
+        if (!ehTrouxa) document.body.classList.remove('trouxa-alerta');
     }
 }
 
-function atualizarBotao() {
+function verificarFeiticoVara(inputEl) {
+    const bruto = inputEl ? inputEl.value.trim() : "";
+    const norm = normalizar(bruto);
+    const compacto = norm.replace(/\s+/g, "");
+
+    if (compacto === "93/4" || compacto === "9¾" || compacto === "934") {
+        if (ultimoEasterVara !== "934") {
+            ultimoEasterVara = "934";
+            tocarAudioSeguro(audioCoruja);
+            abrirPergaminhoModal(
+                "🚂 Plataforma 9¾ Descoberta!",
+                "O Expresso de Hogwarts parte pontualmente às 11h!\n\nMas antes de embarcar para Hogsmeade, lembre-se de informar o número correto da Vara Cível ou de Família na sua petição."
+            );
+        }
+        return;
+    }
+
+    if (norm === "azkaban" || norm === "voldemort") {
+        document.body.classList.add('trouxa-alerta');
+        if (ultimoEasterVara !== norm) {
+            ultimoEasterVara = norm;
+            tocarAudioSeguro(audioCoruja);
+            abrirPergaminhoModal(
+                "⚡ Expecto Patronum!",
+                "Os Dementadores e Aquele-Que-Não-Deve-Ser-Nomeado não possuem competência territorial nesta Comarca!\n\nRespire fundo, coma um pedaço de chocolate e volte para a Vara correta."
+            );
+        }
+        return;
+    }
+
+    ultimoEasterVara = "";
     const input = document.getElementById('nome_bad_boy');
-    const botaoManual = document.getElementById('btnGerar');
-    const badge = document.getElementById('padawan_badge');
-    if (!input) return;
-
-    const valorOriginal = input.value.trim();
-    const ehPadawan = ehNomePadawanValido(valorOriginal);
-    const ehSith = ehNomeSith(valorOriginal);
-
-    if (botaoManual) botaoManual.classList.toggle('sith-mode', ehSith);
-
-    if (ehSith) {
-        document.body.classList.add('sith-theme');
-        if (badge) {
-            badge.className = 'padawan-badge-status sith';
-            badge.innerHTML = '🔴 Lado Sombrio (Sith Bloqueado)';
-        }
-    } else {
-        if (badge) {
-            if (valorOriginal === '') {
-                badge.className = 'padawan-badge-status vazio';
-                badge.innerHTML = '⚠️ Repita seu nome completo para forjar';
-            } else {
-                badge.className = 'padawan-badge-status padawan';
-                badge.innerHTML = `🟢 Padawan Confirmado: <strong>${valorOriginal}</strong>`;
-            }
-        }
-        verificarOrdem66Ativa();
-    }
-
-    if (botaoManual) {
-        if (valorOriginal === '') {
-            botaoManual.innerText = TEXTO_BOTAO_PADRAO;
-        } else {
-            botaoManual.innerText = ehPadawan ? TEXTO_BOTAO_PADRAO : TEXTO_NAO_PADAWAN;
-        }
-    }
+    const ehTrouxa = ehNomeNaoAutorizado(input ? input.value : "");
+    if (!ehTrouxa) document.body.classList.remove('trouxa-alerta');
 }
 
-function verificarOrdem66(inputEl) {
-    const vara = inputEl ? inputEl.value.trim() : "";
-    if (vara === "66" || vara === "66ª") {
-        document.body.classList.add('sith-theme');
+// EASTER EGG 3: Triplo clique no Brasão -> Pomo de Ouro (+150 pontos para a Casa!)
+let cliquesBrasao = 0;
+let timerCliqueBrasao = null;
+
+function registrarCliqueBrasao() {
+    cliquesBrasao++;
+    clearTimeout(timerCliqueBrasao);
+    timerCliqueBrasao = setTimeout(() => { cliquesBrasao = 0; }, 900);
+
+    if (cliquesBrasao >= 3) {
+        cliquesBrasao = 0;
+        const pomo = document.getElementById('pomo_de_ouro');
+        if (pomo) {
+            pomo.classList.remove('voando');
+            void pomo.offsetWidth;
+            pomo.classList.add('voando');
+            setTimeout(() => pomo.classList.remove('voando'), 2600);
+        }
+        tocarAudioSeguro(audioCoruja);
+        const casa = obterCasaEfetiva();
+        const destino = casa ? `a Casa ${casa.nomeCasa}` : "a Banca Juris Patronum";
         setTimeout(() => {
-            alert("⚠️ ALERTA DO SENADO GALÁCTICO ⚠️\n\nExecutando Ordem 66...\n\nBrincadeira, padawan! Pode ir voltando ao trabalho.");
-        }, 500);
-    } else {
-        const input = document.getElementById('nome_bad_boy');
-        const ehSith = ehNomeSith(input ? input.value : "");
-        if (!ehSith) document.body.classList.remove('sith-theme');
+            abrirPergaminhoModal(
+                "✨ Pomo de Ouro Capturado!",
+                `Reflexos de apanhador(a)!\n\n+150 pontos para ${destino} — e agora de volta aos autos!`
+            );
+        }, 700);
     }
 }
 
-let timerCafe;
+// EASTER EGG 4: Feitiço Lumos / Nox no cabeçalho
+function alternarLumos() {
+    const ativo = document.body.classList.toggle('lumos-ativo');
+    const btn = document.getElementById('btn_lumos');
+    if (btn) {
+        btn.classList.toggle('ativo', ativo);
+        btn.innerText = ativo ? "🌙 Nox" : "🪄 Lumos";
+    }
+    tocarAudioSeguro(audioCoruja);
+}
+
+// EASTER EGG 5: Pausa de 30s -> Toast do Três Vassouras (Cerveja Amanteigada)
+let timerPausa;
 const TEMPO_ESPERA = 30000;
 
-function iniciarTimerCafe() {
-    clearTimeout(timerCafe);
+function iniciarTimerPausa() {
+    clearTimeout(timerPausa);
     const toast = document.getElementById('idle-toast');
     if (toast) toast.classList.remove('show');
-    timerCafe = setTimeout(() => { if (toast) toast.classList.add('show'); }, TEMPO_ESPERA);
+    timerPausa = setTimeout(() => { if (toast) toast.classList.add('show'); }, TEMPO_ESPERA);
 }
 
-function limparTimerCafe() {
-    clearTimeout(timerCafe);
+function limparTimerPausa(tocarSom) {
+    clearTimeout(timerPausa);
     const toast = document.getElementById('idle-toast');
     if (toast) toast.classList.remove('show');
+    if (tocarSom) tocarAudioSeguro(audioCoruja);
 }
 
-function inicializarEasterEggCafe() {
+function inicializarEasterEggPausa() {
     const campos = document.querySelectorAll('#site_principal_wrapper input[type="text"], #site_principal_wrapper select, #site_principal_wrapper textarea');
     campos.forEach(campo => {
-        campo.addEventListener('focus', iniciarTimerCafe);
-        campo.addEventListener('input', iniciarTimerCafe);
-        campo.addEventListener('blur', limparTimerCafe);
+        campo.addEventListener('focus', iniciarTimerPausa);
+        campo.addEventListener('input', iniciarTimerPausa);
+        campo.addEventListener('blur', () => limparTimerPausa(false));
     });
 }
 
+// =====================================================================
+// ATUALIZAÇÃO DE STATUS / BOTÃO E SINCRONIA DA CASA
+// =====================================================================
+function atualizarBotao() {
+    const input = document.getElementById('nome_bad_boy');
+    const botaoManual = document.getElementById('btnGerar');
+    const badge = document.getElementById('bruxo_badge');
+    if (!input) return;
+
+    const valorOriginal = input.value.trim();
+    const ehAutorizado = ehAlunoAutorizado(valorOriginal);
+    const ehTrouxa = ehNomeNaoAutorizado(valorOriginal);
+
+    if (botaoManual) botaoManual.classList.toggle('trevas-mode', ehTrouxa);
+
+    if (ehTrouxa) {
+        document.body.classList.add('trouxa-alerta');
+        if (badge) {
+            badge.className = 'bruxo-badge-status trouxa';
+            badge.innerHTML = '🔴 Repello Muggletum (Não autorizado)';
+        }
+    } else {
+        const casaAtiva = ehAutorizado ? obterCasaDoAluno(valorOriginal) : casaDoPortalAtual;
+        aplicarTemaCasa(casaAtiva);
+
+        if (badge) {
+            if (valorOriginal === '') {
+                badge.className = 'bruxo-badge-status vazio';
+                badge.innerHTML = '⚠️ Repita seu nome completo para assinar';
+            } else if (casaAtiva && casaAtiva.id === 'sonserina') {
+                badge.className = 'bruxo-badge-status valido';
+                badge.innerHTML = `🐍 Sonserina • <strong>${valorOriginal}</strong>`;
+            } else if (casaAtiva && casaAtiva.id === 'grifinoria') {
+                badge.className = 'bruxo-badge-status grifinoria-ok';
+                badge.innerHTML = `🦁 Grifinória • <strong>${valorOriginal}</strong>`;
+            } else if (casaAtiva && casaAtiva.id === 'corvinal') {
+                badge.className = 'bruxo-badge-status corvinal-ok';
+                badge.innerHTML = `🦅 Corvinal • <strong>${valorOriginal}</strong>`;
+            } else if (casaAtiva && casaAtiva.id === 'lufa-lufa') {
+                badge.className = 'bruxo-badge-status lufa-ok';
+                badge.innerHTML = `🦡 Lufa-Lufa • <strong>${valorOriginal}</strong>`;
+            } else {
+                badge.className = 'bruxo-badge-status valido';
+                badge.innerHTML = `🦉 Bruxo(a) Confirmado(a): <strong>${valorOriginal}</strong>`;
+            }
+        }
+        verificarFeiticoVaraAtivo();
+    }
+
+    if (botaoManual) {
+        const casaBotao = obterCasaEfetiva();
+        const textoPadraoCasa = casaBotao ? casaBotao.botaoTexto : TEXTO_BOTAO_PADRAO;
+        if (valorOriginal === '') {
+            botaoManual.innerText = textoPadraoCasa;
+        } else {
+            botaoManual.innerText = ehAutorizado ? textoPadraoCasa : TEXTO_NAO_AUTORIZADO;
+        }
+    }
+}
+
+// =====================================================================
+// REGISTRO NA PLANILHA (MANTIDO 100% COMPATÍVEL COM O SCRIPT GOOGLE)
+// =====================================================================
 function registrarLogPlanilha(padawan, processo, acao, pecas) {
     if (!URL_PLANILHA_JEDI || URL_PLANILHA_JEDI.includes("COLE_AQUI")) return;
     fetch(URL_PLANILHA_JEDI, {
@@ -1180,11 +1912,11 @@ function registrarLogPlanilha(padawan, processo, acao, pecas) {
             acao: acao,
             pecas: pecas
         })
-    }).catch(err => console.log("Erro ao salvar no holocron (planilha):", err));
+    }).catch(err => console.log("Erro ao registrar nos arquivos da Banca (planilha):", err));
 }
 
 // =====================================================================
-// MOTOR DE GERAÇÃO DE DOCUMENTOS (.DOCX)
+// MOTOR DE GERAÇÃO DE DOCUMENTOS (.DOCX) — CONFIGURAÇÕES INTACTAS
 // =====================================================================
 function obterDataAtualFormatada() {
     return new Date().toLocaleDateString('pt-BR', {
@@ -1208,8 +1940,7 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
         return { sucesso: false, erro: "Bibliotecas PizZip ou Docxtemplater não carregadas." };
     }
 
-    audioForja.currentTime = 0;
-    audioForja.play().catch(erro => console.log("Erro de Áudio:", erro));
+    tocarAudioSeguro(audioFeitico);
 
     if (tipo === 'habilitacao') {
         dadosPrincipal = {
@@ -1494,7 +2225,7 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
         for (const arquivo of arquivosSelecionados) {
             const resposta = await fetch(arquivo.caminho);
             if (!resposta.ok) {
-                throw new Error(`Holocron não encontrado: O ficheiro ${arquivo.caminho} não está acessível.`);
+                throw new Error(`Pergaminho não encontrado na Biblioteca: O ficheiro ${arquivo.caminho} não está acessível.`);
             }
             const conteudoBinario = await resposta.arrayBuffer();
             const zip = new PizZip(conteudoBinario);
@@ -1526,21 +2257,21 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
 
 async function gerarDocumentos() {
     const btn = document.getElementById('btnGerar');
-    const nomeDigitado = obterPadawanAtual();
+    const nomeDigitado = obterAlunoAtual();
 
-    if (!nomeDigitado || !nomeEhPadawan()) {
-        const ehSith = ehNomeSith(nomeDigitado);
-        if (ehSith) document.body.classList.add('sith-theme');
-        alert(ehSith
-            ? "🔴 PERTURBAÇÃO NA FORÇA (SITH DETECTADO) 🔴\n\nApenas os Padawans autorizados com nome completo no campo 'Identificação do Padawan' podem forjar documentos!"
-            : "🚧 ACESSO NEGADO 🚧\n\nVocê precisa repetir seu nome completo de Padawan autorizado no campo 'Identificação do Padawan' lá no topo para forjar documentos.");
+    if (!nomeDigitado || !nomeEhAutorizado()) {
+        const ehTrouxa = ehNomeNaoAutorizado(nomeDigitado);
+        if (ehTrouxa) document.body.classList.add('trouxa-alerta');
+        alert(ehTrouxa
+            ? "⚡ REPELLO MUGGLETUM (ACESSO BLOQUEADO) ⚡\n\nApenas os estudantes autorizados no Livro de Admissão podem assinar e gerar documentos!"
+            : "🪶 ASSINATURA PENDENTE 🪶\n\nVocê precisa repetir seu nome completo autorizado no campo 'Assinatura no Pergaminho' lá no topo para gerar documentos.");
         const campoInterno = document.getElementById('nome_bad_boy');
         if (campoInterno) campoInterno.focus();
         return;
     }
-    
+
     btn.disabled = true;
-    btn.innerText = "Acessando os Arquivos Jedi, aguarde...";
+    btn.innerText = "Consultando os Pergaminhos de Hogwarts, aguarde...";
 
     const getVal = id => {
         const el = document.getElementById(id);
@@ -1686,9 +2417,9 @@ async function gerarDocumentos() {
             resultado.acao,
             resultado.arquivos.map(a => a.id).join(", ")
         );
-        alert("Documentos forjados com sucesso! O Conselho Jedi ainda precisa aprovar.");
+        alert("✨ Petições conjuradas com sucesso! A Banca Juris Patronum ainda precisa aprovar.");
     } else {
-        alert(`Ocorreu um distúrbio na Força: ${resultado.erro}`);
+        alert(`Ocorreu uma interferência mágica: ${resultado.erro}`);
     }
 
     btn.disabled = false;
@@ -1697,21 +2428,22 @@ async function gerarDocumentos() {
 
 window.validarEntradaPortal = validarEntradaPortal;
 window.alternarFormulario = alternarFormulario;
-window.revelarSegredo = revelarSegredo;
+window.revelarMapaDoMaroto = revelarMapaDoMaroto;
+window.fecharPergaminhoModal = fecharPergaminhoModal;
+window.registrarCliqueBrasao = registrarCliqueBrasao;
+window.alternarLumos = alternarLumos;
 window.normalizar = normalizar;
-window.ehNomePadawanValido = ehNomePadawanValido;
-window.ehNomeSith = ehNomeSith;
-window.nomeEhPadawan = nomeEhPadawan;
-window.obterPadawanAtual = obterPadawanAtual;
+window.ehAlunoAutorizado = ehAlunoAutorizado;
+window.ehNomeNaoAutorizado = ehNomeNaoAutorizado;
 window.atualizarBotao = atualizarBotao;
-window.verificarOrdem66 = verificarOrdem66;
+window.verificarFeiticoVara = verificarFeiticoVara;
 window.gerarDocumentos = gerarDocumentos;
-window.limparTimerCafe = limparTimerCafe;
+window.limparTimerPausa = limparTimerPausa;
 
 document.addEventListener('DOMContentLoaded', () => {
     alternarFormulario();
     atualizarBotao();
-    inicializarEasterEggCafe();
+    inicializarEasterEggPausa();
     const portalInput = document.getElementById('portal_nome_input');
     if (portalInput) portalInput.focus();
 });
