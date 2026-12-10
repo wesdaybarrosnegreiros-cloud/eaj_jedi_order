@@ -1364,6 +1364,7 @@
             <div class="campo"><label>RG:</label><input type="text" id="termo_rg" placeholder="00.000.000-0"></div>
             <div class="campo"><label>Referência da Decisão:</label><input type="text" id="termo_referencia_decisao" placeholder="Ex: sentença de fls. 100 / decisão de fls. 45"></div>
             <div class="campo"><label>Data da Ciência (deixe em branco para usar a data de hoje):</label><input type="text" id="termo_data_ciencia" placeholder="Ex: 10/12/2026"></div>
+            <div class="campo"><label>Advogado Responsável (Nome e OAB/SP):</label><input type="text" id="termo_adv" value="Dr. Wesday Barros Negreiros - OAB/SP 460.532"></div>
             <div class="section-title">Manifestação sobre Recurso e Observações</div>
             <div class="campo"><label>Manifestação quanto à interposição de recurso:</label>
                 <select id="termo_manifestacao">
@@ -2286,6 +2287,7 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
             marcar_nao_deseja: manifestacao === 'nao_deseja' ? " X " : "     ",
             observacoes: (fields.observacoes || "").trim() || " ",
             data_termo: dataTermoExtenso,
+            adv: (fields.adv || "").trim() || "Dr. Wesday Barros Negreiros - OAB/SP 460.532",
             nome_bad_boy: padawan
         };
         nomeBase = dadosPrincipal.nome_assistido ? dadosPrincipal.nome_assistido.split(" ")[0] : "Cliente";
@@ -2497,6 +2499,7 @@ async function gerarDocumentos() {
             rg: getVal('termo_rg'),
             referencia_decisao: getVal('termo_referencia_decisao'),
             data_ciencia: getVal('termo_data_ciencia'),
+            adv: getVal('termo_adv'),
             manifestacao: getVal('termo_manifestacao'),
             observacoes: getVal('termo_observacoes'),
             nome_bad_boy: padawan
