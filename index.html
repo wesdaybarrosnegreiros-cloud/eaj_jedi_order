@@ -794,6 +794,126 @@
             resize: vertical;
         }
 
+        /* CHECKBOXES E ROL DE TESTEMUNHAS (PRODUÇÃO DE PROVAS) */
+        .provas-checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .prova-check-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .prova-check-card:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .prova-check-card.marcado {
+            border-color: var(--accent-gold);
+            background: var(--panel-inner);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .prova-check-card input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .prova-check-texto {
+            font-size: 0.91em;
+            line-height: 1.45;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .prova-check-nota {
+            display: block;
+            font-size: 0.82em;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 3px;
+        }
+
+        .box-testemunhas {
+            display: none;
+            background: var(--panel-inner);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 4px 0 12px 0;
+        }
+
+        .box-testemunhas.visivel {
+            display: block;
+            animation: fadeInPanel 0.25s ease;
+        }
+
+        .testemunha-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .testemunha-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.84em;
+            font-weight: 700;
+            color: var(--accent-gold-bright);
+        }
+
+        .btn-secundario-magico {
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--badge-text);
+            border-radius: 7px;
+            padding: 8px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secundario-magico:hover {
+            border-color: var(--accent-gold);
+            filter: brightness(1.12);
+        }
+
+        .btn-remover-testemunha {
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(220, 38, 38, 0.45);
+            color: #fca5a5;
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 0.82em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-remover-testemunha:hover {
+            background: rgba(220, 38, 38, 0.3);
+        }
+
         /* BOTÃO CONJURAR PETIÇÕES */
         #btnGerar {
             width: 100%;
@@ -1110,6 +1230,7 @@
                 <option value="oficio_localizar">Pedido de Expedição de Ofício (Localizar Parte Contrária)</option>
                 <option value="inicial">Petição Inicial (Em favor da Mãe)</option>
                 <option value="contestacao_pai">Contestação (Em favor do Pai)</option>
+                <option value="producao_provas">Produção de Provas</option>
                 <option value="termo_ciencia">Termo de Ciência de Decisão</option>
             </select>
             <div id="info_pacote" class="pecas-badge">
@@ -1376,6 +1497,77 @@
             <div class="campo"><label>Observações Complementares (opcional):</label><textarea id="termo_observacoes" placeholder="Deixe em branco para manter linhas livres ou informe observações adicionais..."></textarea></div>
         </div>
 
+        <!-- BLOCO 11: PRODUÇÃO DE PROVAS -->
+        <div id="bloco_producao_provas" class="bloco-peca">
+            <div class="section-title">Dados do Processo e da Parte</div>
+            <div class="campo"><label>Vara (apenas o número, ex: 1):</label><input type="text" id="prov_vara" placeholder="1" onkeyup="verificarFeiticoVara(this)"></div>
+            <div class="campo"><label>Competência / Especialidade:</label>
+                <select id="prov_competencia">
+                    <option value="CÍVEL">CÍVEL</option>
+                    <option value="DE FAMÍLIA E SUCESSÕES">DE FAMÍLIA E SUCESSÕES</option>
+                    <option value="DA FAZENDA PÚBLICA">DA FAZENDA PÚBLICA</option>
+                    <option value="DA INFÂNCIA E DA JUVENTUDE E DO IDOSO">DA INFÂNCIA E DA JUVENTUDE E DO IDOSO</option>
+                </select>
+            </div>
+            <div class="campo"><label>Processo nº:</label><input type="text" id="prov_numero" placeholder="0000000-00.0000.0.00.0000"></div>
+            <div class="campo"><label>Nome Completo do(a) Assistido(a):</label><input type="text" id="prov_nome_assistido" placeholder="Ex: Maria das Graças"></div>
+            <div class="campo"><label>Em atendimento a (decisão / despacho / ato ordinatório e fls. — opcional):</label><input type="text" id="prov_decisao_despacho" placeholder="Ex: ao r. despacho de fls. 85 / à r. decisão saneadora de fls. 110"></div>
+
+            <div class="section-title">Provas a Produzir (selecione as opções desejadas)</div>
+            <div class="provas-checkbox-list">
+                <label class="prova-check-card" id="card_chk_estudo_social">
+                    <input type="checkbox" id="prov_chk_estudo_social" onchange="aoAlternarCheckboxesProvas('prova')">
+                    <span class="prova-check-texto">
+                        <strong>Estudo social</strong>, para verificar as condições de desenvolvimento da(s) criança(s) e as alegações da nossa parte.
+                    </span>
+                </label>
+
+                <label class="prova-check-card" id="card_chk_sigilo_prevjud">
+                    <input type="checkbox" id="prov_chk_sigilo_prevjud" onchange="aoAlternarCheckboxesProvas('prova')">
+                    <span class="prova-check-texto">
+                        <strong>Quebra de sigilo bancário</strong> do último semestre, bem como <strong>ofício PREVJUD</strong> para verificar vínculo atual de emprego.
+                    </span>
+                </label>
+
+                <label class="prova-check-card" id="card_chk_oitiva">
+                    <input type="checkbox" id="prov_chk_oitiva" onchange="aoAlternarCheckboxesProvas('prova')">
+                    <span class="prova-check-texto">
+                        <strong>Oitiva de testemunhas e da parte contrária</strong> (depoimento pessoal), com campos para nome e endereço.
+                    </span>
+                </label>
+
+                <div id="box_testemunhas_provas" class="box-testemunhas">
+                    <div class="nota-asterisco" style="margin-bottom: 12px;">
+                        Informe abaixo o nome e o endereço das testemunhas. Se deixar em branco, a petição protestará pela juntada oportuna do rol no prazo legal.
+                    </div>
+                    <div id="lista_testemunhas_provas">
+                        <div class="testemunha-item">
+                            <div class="testemunha-item-header">
+                                <span class="titulo-testemunha">Testemunha 1</span>
+                            </div>
+                            <div class="campo" style="margin-bottom: 10px;">
+                                <label>Nome Completo da Testemunha:</label>
+                                <input type="text" class="input-testemunha-nome" placeholder="Ex: Carlos Eduardo Oliveira">
+                            </div>
+                            <div class="campo" style="margin-bottom: 0;">
+                                <label>Endereço Completo da Testemunha:</label>
+                                <input type="text" class="input-testemunha-endereco" placeholder="Ex: Rua Exemplo, nº 123, Bairro Centro, Ribeirão Preto/SP, CEP 14000-000">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secundario-magico" onclick="adicionarLinhaTestemunha()">+ Adicionar outra testemunha</button>
+                </div>
+
+                <label class="prova-check-card" id="card_chk_julgamento_antecipado">
+                    <input type="checkbox" id="prov_chk_julgamento_antecipado" onchange="aoAlternarCheckboxesProvas('antecipado')">
+                    <span class="prova-check-texto">
+                        <strong>Desinteresse na produção de novas provas</strong>, com requerimento de <strong>julgamento antecipado da lide</strong>.
+                        <span class="prova-check-nota">Marca automaticamente apenas o julgamento antecipado, desmarcando as provas acima.</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+
         <button type="button" id="btnGerar" onclick="gerarDocumentos()">✨ Conjurar Petições</button>
     </div>
 
@@ -1448,6 +1640,7 @@ const DESCRICOES_PACOTE = {
     oficio_localizar: "📄 Documento gerado: Somente Pedido de Expedição de Ofício (Localizar Parte Contrária)",
     inicial: "📄 Documentos gerados: Petição Inicial + Procuração + Gratuidade",
     contestacao_pai: "📄 Documentos gerados: Contestação + Procuração + Gratuidade",
+    producao_provas: "📄 Documento gerado: Somente Petição de Produção de Provas",
     termo_ciencia: "📄 Documento gerado: Somente Termo de Ciência de Decisão"
 };
 
@@ -1456,7 +1649,7 @@ function alternarFormulario() {
     const blocos = [
         'habilitacao', 'procuracao_gratuidade', 'procuracao_menor', 'negativa_geral',
         'desbloqueio', 'citacao_edital', 'intimacao_pessoal', 'penhora_sisbajud',
-        'oficio_localizar', 'inicial', 'contestacao_pai', 'termo_ciencia'
+        'oficio_localizar', 'inicial', 'contestacao_pai', 'producao_provas', 'termo_ciencia'
     ];
 
     blocos.forEach(nome => {
@@ -1700,10 +1893,116 @@ function obterVaraAtual() {
     const mapaVara = {
         habilitacao: 'hab_vara', negativa_geral: 'neg_vara', desbloqueio: 'desb_vara',
         citacao_edital: 'ced_vara', intimacao_pessoal: 'int_vara', penhora_sisbajud: 'sis_vara',
-        oficio_localizar: 'ofi_vara', inicial: 'ini_vara', contestacao_pai: 'cpai_vara'
+        oficio_localizar: 'ofi_vara', inicial: 'ini_vara', contestacao_pai: 'cpai_vara',
+        producao_provas: 'prov_vara'
     };
     const el = document.getElementById(mapaVara[tipo]);
     return el ? el.value.trim() : "";
+}
+
+// =====================================================================
+// CONTROLES DO BLOCO DE PRODUÇÃO DE PROVAS (CHECKBOXES E TESTEMUNHAS)
+// =====================================================================
+function aoAlternarCheckboxesProvas(origem) {
+    const chkEstudo = document.getElementById('prov_chk_estudo_social');
+    const chkSigilo = document.getElementById('prov_chk_sigilo_prevjud');
+    const chkOitiva = document.getElementById('prov_chk_oitiva');
+    const chkAntecipado = document.getElementById('prov_chk_julgamento_antecipado');
+    const boxTestemunhas = document.getElementById('box_testemunhas_provas');
+
+    if (origem === 'antecipado' && chkAntecipado && chkAntecipado.checked) {
+        if (chkEstudo) chkEstudo.checked = false;
+        if (chkSigilo) chkSigilo.checked = false;
+        if (chkOitiva) chkOitiva.checked = false;
+    } else if (origem === 'prova') {
+        const algumaProvaAtiva = (chkEstudo && chkEstudo.checked) || (chkSigilo && chkSigilo.checked) || (chkOitiva && chkOitiva.checked);
+        if (algumaProvaAtiva && chkAntecipado) {
+            chkAntecipado.checked = false;
+        }
+    }
+
+    const paresCard = [
+        ['prov_chk_estudo_social', 'card_chk_estudo_social'],
+        ['prov_chk_sigilo_prevjud', 'card_chk_sigilo_prevjud'],
+        ['prov_chk_oitiva', 'card_chk_oitiva'],
+        ['prov_chk_julgamento_antecipado', 'card_chk_julgamento_antecipado']
+    ];
+    paresCard.forEach(([idChk, idCard]) => {
+        const c = document.getElementById(idChk);
+        const card = document.getElementById(idCard);
+        if (c && card) card.classList.toggle('marcado', c.checked);
+    });
+
+    if (boxTestemunhas && chkOitiva) {
+        boxTestemunhas.classList.toggle('visivel', chkOitiva.checked);
+    }
+}
+
+function renumerarTestemunhasProvas() {
+    const container = document.getElementById('lista_testemunhas_provas');
+    if (!container) return;
+    const itens = container.querySelectorAll('.testemunha-item');
+    itens.forEach((item, idx) => {
+        const titulo = item.querySelector('.titulo-testemunha');
+        if (titulo) titulo.innerText = `Testemunha ${idx + 1}`;
+    });
+}
+
+function adicionarLinhaTestemunha() {
+    const container = document.getElementById('lista_testemunhas_provas');
+    if (!container) return;
+    const proximoNumero = container.querySelectorAll('.testemunha-item').length + 1;
+
+    const div = document.createElement('div');
+    div.className = 'testemunha-item';
+    div.innerHTML = `
+        <div class="testemunha-item-header">
+            <span class="titulo-testemunha">Testemunha ${proximoNumero}</span>
+            <button type="button" class="btn-remover-testemunha" onclick="removerLinhaTestemunha(this)">Remover</button>
+        </div>
+        <div class="campo" style="margin-bottom: 10px;">
+            <label>Nome Completo da Testemunha:</label>
+            <input type="text" class="input-testemunha-nome" placeholder="Ex: Ana Paula Ferreira">
+        </div>
+        <div class="campo" style="margin-bottom: 0;">
+            <label>Endereço Completo da Testemunha:</label>
+            <input type="text" class="input-testemunha-endereco" placeholder="Ex: Av. Independência, nº 500, Ribeirão Preto/SP, CEP 14010-000">
+        </div>
+    `;
+    container.appendChild(div);
+    div.querySelectorAll('input[type="text"]').forEach(campo => {
+        campo.addEventListener('focus', iniciarTimerPausa);
+        campo.addEventListener('input', iniciarTimerPausa);
+        campo.addEventListener('blur', () => limparTimerPausa(false));
+    });
+}
+
+function removerLinhaTestemunha(btnEl) {
+    const item = btnEl ? btnEl.closest('.testemunha-item') : null;
+    if (item) {
+        item.remove();
+        renumerarTestemunhasProvas();
+    }
+}
+
+function coletarTestemunhasProvas() {
+    const container = document.getElementById('lista_testemunhas_provas');
+    if (!container) return [];
+    const lista = [];
+    container.querySelectorAll('.testemunha-item').forEach(item => {
+        const elNome = item.querySelector('.input-testemunha-nome');
+        const elEnd = item.querySelector('.input-testemunha-endereco');
+        const nome = elNome ? elNome.value.trim() : "";
+        const endereco = elEnd ? elEnd.value.trim() : "";
+        if (nome || endereco) {
+            lista.push({
+                numero_item: String(lista.length + 1),
+                nome: nome || "A informar",
+                endereco: endereco || "A informar nos autos"
+            });
+        }
+    });
+    return lista;
 }
 
 // =====================================================================
@@ -2301,6 +2600,50 @@ async function executarGeracaoDocumentosManual(tipo, fields, padawan) {
                 dados: dadosPrincipal
             }
         ];
+
+    } else if (tipo === 'producao_provas') {
+        const varaLimpa = (fields.vara || "1").replace(/[ªº°]/g, "").trim() || "1";
+        const decisaoTexto = (fields.decisao_despacho || "").trim();
+        const trechoAtendimento = decisaoTexto
+            ? `em atendimento ${decisaoTexto.replace(/,\s*$/, "")}, `
+            : "em atenção à intimação para especificação de provas, ";
+
+        const temEstudoSocial = Boolean(fields.tem_estudo_social);
+        const temSigiloPrevjud = Boolean(fields.tem_sigilo_prevjud);
+        const temOitiva = Boolean(fields.tem_oitiva);
+        const temJulgamentoAntecipado = Boolean(fields.tem_julgamento_antecipado);
+        const temNovasProvas = Boolean(!temJulgamentoAntecipado && (temEstudoSocial || temSigiloPrevjud || temOitiva));
+
+        const listaTestemunhas = Array.isArray(fields.testemunhas) ? fields.testemunhas : [];
+        const temRolTestemunhas = Boolean(temOitiva && listaTestemunhas.length > 0);
+        const semRolTestemunhas = Boolean(temOitiva && listaTestemunhas.length === 0);
+
+        dadosPrincipal = {
+            vara: varaLimpa,
+            competencia: fields.competencia || "CÍVEL",
+            numero: fields.numero || "",
+            nome_assistido: (fields.nome_assistido || "PARTE").toUpperCase(),
+            trecho_atendimento: trechoAtendimento,
+            tem_novas_provas: temNovasProvas,
+            tem_julgamento_antecipado: temJulgamentoAntecipado,
+            tem_estudo_social: temEstudoSocial,
+            tem_sigilo_prevjud: temSigiloPrevjud,
+            tem_oitiva: temOitiva,
+            tem_rol_testemunhas: temRolTestemunhas,
+            sem_rol_testemunhas: semRolTestemunhas,
+            testemunhas: listaTestemunhas,
+            nome_bad_boy: padawan
+        };
+        nomeBase = dadosPrincipal.nome_assistido ? dadosPrincipal.nome_assistido.split(" ")[0] : "Cliente";
+        processoPlanilha = dadosPrincipal.numero || "Não informado";
+        acaoPlanilha = "Produção de Provas";
+        arquivosSelecionados = [
+            {
+                id: 'Producao_Provas',
+                caminho: 'modelos/producao_provas.docx',
+                dados: dadosPrincipal
+            }
+        ];
     }
 
     try {
@@ -2504,6 +2847,36 @@ async function gerarDocumentos() {
             observacoes: getVal('termo_observacoes'),
             nome_bad_boy: padawan
         };
+    } else if (tipo === 'producao_provas') {
+        const getChk = id => {
+            const el = document.getElementById(id);
+            return Boolean(el && el.checked);
+        };
+        const chkEstudo = getChk('prov_chk_estudo_social');
+        const chkSigilo = getChk('prov_chk_sigilo_prevjud');
+        const chkOitiva = getChk('prov_chk_oitiva');
+        const chkAntecipado = getChk('prov_chk_julgamento_antecipado');
+
+        if (!chkEstudo && !chkSigilo && !chkOitiva && !chkAntecipado) {
+            alert("⚠️ Selecione ao menos uma opção de prova (ou o desinteresse com julgamento antecipado da lide) antes de gerar a petição.");
+            btn.disabled = false;
+            atualizarBotao();
+            return;
+        }
+
+        fields = {
+            vara: getVal('prov_vara'),
+            competencia: getVal('prov_competencia'),
+            numero: getVal('prov_numero'),
+            nome_assistido: getVal('prov_nome_assistido'),
+            decisao_despacho: getVal('prov_decisao_despacho'),
+            tem_estudo_social: chkEstudo,
+            tem_sigilo_prevjud: chkSigilo,
+            tem_oitiva: chkOitiva,
+            tem_julgamento_antecipado: chkAntecipado,
+            testemunhas: chkOitiva ? coletarTestemunhasProvas() : [],
+            nome_bad_boy: padawan
+        };
     }
 
     const resultado = await executarGeracaoDocumentosManual(tipo, fields, padawan);
@@ -2537,6 +2910,9 @@ window.atualizarBotao = atualizarBotao;
 window.verificarFeiticoVara = verificarFeiticoVara;
 window.gerarDocumentos = gerarDocumentos;
 window.limparTimerPausa = limparTimerPausa;
+window.aoAlternarCheckboxesProvas = aoAlternarCheckboxesProvas;
+window.adicionarLinhaTestemunha = adicionarLinhaTestemunha;
+window.removerLinhaTestemunha = removerLinhaTestemunha;
 
 document.addEventListener('DOMContentLoaded', () => {
     alternarFormulario();
